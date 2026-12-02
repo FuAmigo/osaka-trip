@@ -122,6 +122,19 @@ nav{border-bottom:1.5px solid var(--bd);box-shadow:0 8px 16px -14px rgba(91,67,5
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.gi{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1.5px solid var(--bd)}.gi img{width:100%;height:100%;object-fit:cover}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:16px;font-size:14px;z-index:50;display:none;max-width:86%;text-align:center;box-shadow:var(--sd)}#toast.show{display:block}
 .in>select{flex:1;width:auto;min-width:0}
+body{background-image:none}
+.card,.row,.frm,.store,.line,.wx,.hero,.map,.it,.acc,.tabs button.on,.chip.on{box-shadow:none}
+.card,.row,.frm,.store,.wx,.hero,.it,.line,.acc,.story,.lk{border-width:1px}
+.card{padding:14px;margin-top:10px;margin-bottom:10px}.card .nm{font-size:16px;font-weight:700}
+.card .nt{white-space:normal}.card .ic{flex:0 0 48px;height:48px;font-size:24px}
+.tt{padding-top:28px}.ln i{top:32px}
+.gobtn{align-self:center;font-size:20px;text-decoration:none;padding:4px 2px}
+.tag2{font-size:17px}.sec.big{font-size:18px}
+.acc{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:10px 4px 10px 0}
+.acc>summary{padding:12px 14px;font-weight:800;cursor:pointer;list-style:none}.acc>summary::-webkit-details-marker{display:none}
+.acc>summary small{display:block;font-weight:600;color:var(--sub);font-size:12px}.acc[open]>summary{border-bottom:1px solid var(--bd)}
+.acc .hero{border:0;box-shadow:none;margin:0;background:transparent}.acc .frm{background:transparent}
+.line{display:inline-block;width:calc(50% - 8px);margin:6px 4px 6px 0;padding:10px 4px;font-size:13px}.line small{display:none}
 </style>
 </head>
 <body>
@@ -200,7 +213,7 @@ const ITIN0=()=>{_i=0;return {
  J('food','12:15','551蓬萊 豚饅 午餐','551蓬萊 難波','現場吃完，不要帶走','45 分','難波站周邊分店',{story:'大阪靈魂小吃。依台灣檢疫規定，日本豬肉製品通常不可攜帶入境，請現場吃完。',eat:['豚饅'],menu:['豚まん','焼売'],ticket:'約 ¥500–1,000'}),
  J('transit','13:15','取行李 → 前往關西機場（BR129 18:10）','南海 難波駅','建議 14:45 前到機場，先辦退稅再託運','車程約 40 分','約 14:00 搭南海 Rapi:t（約 40 分）；到機場先到退稅機，再去長榮櫃檯',{story:'BR129 18:10 起飛。退稅海關確認要在託運前完成，詳細時間表在行李頁的「航班」。'})]}};
 const EM={'關西機場（抵達）':'✈️','飯店放行李':'🏨','丸美衣料 太子店':'👗','通天閣・新世界':'🗼','阿倍野展望台（HARUKAS 300）':'🌇','心齋橋筋商店街':'🛍️','道頓堀':'🦀','錦市場':'🍢','宇治老街（抹茶午餐）':'🍵','平等院':'⛩️','任天堂博物館':'🍄','京都寶可夢中心':'⚡','勝尾寺':'🎎','天保山市場 午餐':'🍤','天保山海遊館':'🐋','梅田':'🌃','KKday 一日遊 集合':'🚌','二條城':'🏰','嵐山（渡月橋・竹林小徑・和服森林・野宮神社）':'🎋','KKday 集合：日本橋（近鐵日本橋 2 號出口）':'🚌','嵐山':'🎋','金閣寺':'🏯','返回大阪':'🚌','難波八阪神社':'🦁','老爺爺蛋糕 難波本店':'🧀','退房、寄放行李':'🧳','難波周邊最後採買':'🛍️','551蓬萊 豚饅 午餐':'🥟','取行李 → 前往關西機場（BR129 18:10）':'✈️'};
-const VER='v30';
+const VER='v32';
 const gq=(q,l)=>`https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=qdr:y${l?'&lr='+l:''}`;
 const FE=[['章魚','🐙'],['大阪燒','🥞'],['蟹','🦀'],['螃蟹','🦀'],['起司','🧀'],['串炸','🍢'],['玉子','🍳'],['甜甜圈','🍩'],['抹茶','🍵'],['湯豆腐','🍲'],['豚饅','🥟'],['肉包','🥟'],['可樂餅','🍘'],['霜淇淋','🍦'],['拉麵','🍜'],['食堂','🏮'],['蛋糕','🍰']];
 const foodEm=x=>{const t=(x.name||'')+(x.dish||'');const m=FE.find(e=>t.includes(e[0]));return m?m[1]:'🍽️'};
@@ -487,7 +500,7 @@ exp:[],line:''});
 
 /* ============ 狀態與同步 ============ */
 const $=s=>document.querySelector(s);
-let tripGrp='',packWho='',shopWho='',hcat='all',hq='',shopMode='list',conn=false,ready=false,lastSync='',shadow={},openS={},S=null,tab='trip',day=0,ref=null,online=false;
+let showGrp=false,tripGrp='',packWho='',shopWho='',hcat='all',hq='',shopMode='list',conn=false,ready=false,lastSync='',shadow={},openS={},S=null,tab='trip',day=0,ref=null,online=false;
 const LKEY='osaka-kyoto-trip';
 const room=new URLSearchParams(location.search).get('room')||'trip-k7m2x9';
 const arr=v=>v?Object.values(v):[];
@@ -545,7 +558,7 @@ function apply(v){S=norm(v);shadow=flat(clean(S));ready=true;lastSync=new Date()
  if(!(v.v>=3&&v.iv>=5&&v.fl>=1&&v.fv>=2&&v.hv>=2&&v.sv>=1&&v.pv>=1))ref.set(clean(S));
  if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))R(true)}
 function boot(){
- const local=localStorage.getItem(LKEY+room);S=norm(local?JSON.parse(local):null);
+ const local=localStorage.getItem(LKEY+room);S=norm(local?JSON.parse(local):null);{const w=localStorage.getItem('who');if(w&&S.members.includes(w))packWho=w}
  if(FIREBASE_CONFIG&&window.firebase){
   firebase.initializeApp(FIREBASE_CONFIG);ref=firebase.database().ref('rooms/'+room);online=true;
   firebase.database().ref('.info/connected').on('value',s=>{conn=!!s.val();if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))R(true)});
@@ -572,7 +585,7 @@ function R(keep){const snap=keep?formSnap():null;
  else if(tab==='shop')h+=segBar()+(shopMode==='hist'?histView():shopView());
  else if(tab==='food')h+=foodView();
  else if(tab==='coll')h+=collView();
- else h+=(tab==='pack'?flightView()+hotelView()+lugView():'')+listView(tab);
+ else h+=(tab==='pack'?packInfo():'')+listView(tab);
  $('#app').innerHTML=h;if(snap)formRestore(snap);tick();
  if(tab==='trip')weather(day);
 }
@@ -580,7 +593,7 @@ function tick(){const e=$('#clk');if(!e)return;const f=z=>new Date().toLocaleTim
  e.textContent=`🕒 日本 ${f('Asia/Tokyo')}　台灣 ${f('Asia/Taipei')}　・12/16 – 12/20　${VER}`}
 function hero(){const n=Math.ceil((new Date('2026-12-16T00:00:00+09:00')-Date.now())/864e5);
  const cd=n>0?`距離出發還有 <b>${n}</b> 天`:n>-5?'旅行中，慢慢走 ✨':'旅程結束，把回憶收好 🌸';
- return `<div class="hero"><div class="sub">2026.12.16 – 12.20 ・ 5 天 4 夜</div><div class="tag2">慢慢走，把大阪與京都收進手帳 ☕</div><div class="sub">${cd}</div>
+ return `<div class="hero"><div class="tag2">慢慢走，把大阪與京都收進手帳 ☕</div><div class="sub">12/16–12/20・${cd}</div>
  <details class="tips"><summary>🎒 行前清單 / Tips</summary><ul>
  <li>🛂 <b>護照</b>：效期建議 6 個月以上，影本與照片存手機一份</li>
  <li>📲 <b>入境</b>：出發前建議先完成 Visit Japan Web 填寫</li>
@@ -593,15 +606,14 @@ const GC={A:'#ffd6de',B:'#cfe3ff'};
 function tripView(){
  const d=DAYS[day];
  let h=hero()+`<div class="days">${DAYS.map((x,i)=>`<button class="chip ${i===day?'on':''}" data-a="day" data-v="${i}"><b>第${i+1}天</b>${x[0]} ${x[1]}・${x[2]}</button>`).join('')}</div>
- <div class="days" style="padding:0 4px 8px 0"><button class="chip ${!tripGrp?'on':''}" data-a="tgrp" data-v=""><b>全部</b>大家</button>${['A','B'].map(k=>`<button class="chip" style="background:${GC[k]};color:#3b2d24;${tripGrp===k?'outline:2px solid var(--ink)':''}" data-a="tgrp" data-v="${k}"><b>${esc(S.gl[k])}</b>${S.items[day].filter(x=>x.grp===k).length} 項</button>`).join('')}<button class="chip" data-a="gname"><b>✏️</b>改組名</button></div>
+ ${(S.items[day].some(x=>x.grp)||showGrp)?`<div class="days" style="padding:0 4px 8px 0"><button class="chip ${!tripGrp?'on':''}" data-a="tgrp" data-v=""><b>全部</b>大家</button>${['A','B'].map(k=>`<button class="chip" style="background:${GC[k]};color:#3b2d24;${tripGrp===k?'outline:2px solid var(--ink)':''}" data-a="tgrp" data-v="${k}"><b>${esc(S.gl[k])}</b>${S.items[day].filter(x=>x.grp===k).length} 項</button>`).join('')}<button class="chip" data-a="gname"><b>✏️</b>改組名</button></div>`:''}
  <div class="wx" id="wx">天氣載入中…</div>`;
  const list=S.items[day];
- h+=list.length?list.map((x,i)=>{if(tripGrp&&x.grp&&x.grp!==tripGrp)return'';const t=TYPE[x.type];return `<div class="tl"><div class="tt">${esc(x.time)}</div><div class="ln"><i></i></div><div class="card t-${x.type}" data-a="open" data-v="${i}" style="${x.grp?'border-left:6px solid '+GC[x.grp]:''}">
+ h+=list.length?list.map((x,i)=>{if(tripGrp&&x.grp&&x.grp!==tripGrp)return'';const t=TYPE[x.type];return `<div class="tl"><div class="tt">${esc(x.time)}</div><div class="ln"><i></i></div><div class="card t-${x.type}" data-a="open" data-v="${i}" style="${x.grp?'border-left:5px solid '+GC[x.grp]:''}">
   <div class="ic">${x.img?`<img class="cv" src="${x.img}" alt="">`:(x.em||EM[x.name]||t[0])}</div><div class="bd"><div class="tm">${t[1]}${x.grp?` <span class="pr" style="background:${GC[x.grp]};color:#3b2d24;margin:0">${esc(S.gl[x.grp])}</span>`:''}</div><div class="nm">${esc(x.name)}</div>
-  <div class="nt">${esc(x.note||'')}</div>${x.tr?`<div class="trm">🚃 ${esc(x.tr)}</div>`:''}
-  <div class="btns"><a class="btn p" href="${navURL(x)}" target="_blank" rel="noopener" data-stop="1">🧭 導航</a><span class="btn">看攻略</span><button class="btn" style="${x.grp?'background:'+GC[x.grp]+';color:#3b2d24':''}" data-a="cycg" data-v="${i}" aria-label="切換分組">👥 ${x.grp?esc(S.gl[x.grp]):'全員'}</button></div></div>
-  <button class="x" data-a="del" data-v="${i}" aria-label="刪除">×</button></div></div>`}).join(''):`<div class="sub" style="text-align:center;padding:20px">這天還沒有行程，按下面新增吧</div>`;
- return h+`<button class="add" data-a="addform">＋ 新增行程</button>`;
+  ${x.note?`<div class="nt">${esc(x.note)}</div>`:''}${x.tr?`<div class="trm">🚃 ${esc(x.tr)}</div>`:''}
+  <div class="btns"><a class="btn p" href="${navURL(x)}" target="_blank" rel="noopener" data-stop="1">🧭 導航</a><span class="btn">看攻略</span>${(S.items[day].some(y=>y.grp)||showGrp)?`<button class="btn" style="${x.grp?'background:'+GC[x.grp]+';color:#3b2d24':''}" data-a="cycg" data-v="${i}" aria-label="切換分組">👥 ${x.grp?esc(S.gl[x.grp]):'全員'}</button>`:''}</div></div></div></div>`}).join(''):`<div class="sub" style="text-align:center;padding:20px">這天還沒有行程，按下面新增吧</div>`;
+ return h+`<button class="add" data-a="addform">＋ 新增行程</button><div style="text-align:center;margin-top:4px">${S.items[day].some(x=>x.grp)?'':`<button class="btn" data-a="sgrp">${showGrp?'收起分組':'👥 分組行動'}</button>`}</div>`;
 }
 function guide(i){
  const x=S.items[day][i],g=x.g||{},q=enc(x.jp||x.name),city=DAYS[day][2];
@@ -641,6 +653,8 @@ function flightPlan(f){const dep=new Date(f.date+'T'+f.time+':00');if(isNaN(dep)
  st=rf?[[-2880,'🪑 網路報到＋選位開放（起飛前 48 小時）'],[-210,'📍 建議抵達機場（要先辦退稅，所以抓 3.5 小時前）'],[-205,'🧾 先做退稅海關確認（託運前；綠燈完成、紅燈要帶商品查驗）'],[-170,'🧳 退稅完成後辦理報到、託運行李（櫃檯約起飛前 2–3 小時開始）'],[-120,'🛂 出境審查＋安檢'],[-60,'⏰ 報到、託運的最後期限（起飛前 1 小時）'],[-40,'🚪 建議到登機門']]
  :[[-2880,'🪑 網路報到＋選位開放（起飛前 48 小時）'],[-180,'🧳 行李櫃檯開始受理（約起飛前 2–3 小時）'],[-150,'📍 建議抵達機場，先託運行李'],[-110,'🛂 出境審查＋安檢'],[-60,'⏰ 報到、託運的最後期限（起飛前 1 小時）'],[-40,'🚪 建議到登機門']];
  return st.map(([m,t])=>[fmtT(new Date(dep.getTime()+m*60000)),t])}
+const accW=(html,title,sub)=>`<details class="acc"><summary>${title}<small>${sub}</small></summary>${html.replace(/^<div class="sec big">.*?<\/div>/,'')}</details>`;
+function packInfo(){return accW(flightView(),'✈️ 航班',S.flights.map(f=>(f.date||'').slice(5).replace('-','/')+' '+(f.no||'').replace('長榮 ','')+' '+f.time).join('・'))+accW(hotelView(),'🏨 住宿',esc(S.hotel.name))+accW(lugView(),'🧳 難波站附近寄放行李','南海難波站 200 公尺內')}
 function flightView(){return `<div class="sec big">✈️ 航班</div>`+S.flights.map((f,i)=>{const mm=(f.time||'').split(':'),early=(+mm[0]*60+(+mm[1]||0))<540;
  return `<div class="hero" style="margin:8px 4px 8px 0"><div class="tag2">${esc(f.no)}・${esc((f.date||'').slice(5).replace('-','/'))}</div>
  <div class="hl">${esc(f.route)}　起飛 <b>${esc(f.time)}</b></div>${f.note?`<div class="sub">${esc(f.note)}</div>`:''}
@@ -671,17 +685,16 @@ function listView(k){
  const mine=x=>!packWho||k!=='pack'||((x.ppl&&x.ppl.length)?x.ppl.some(p=>p.n===packWho):(!x.by||x.by===packWho));
  let h=`<div class="sec big" style="margin-top:22px">${T[0]}（${dn}/${all.length}）</div>`;
  if(k==='pack')h+=`<div class="days" style="padding:4px 4px 8px 0"><button class="chip ${!packWho?'on':''}" data-a="pwho" data-v=""><b>全部</b>大家</button>${M.map(m=>`<button class="chip ${packWho===m?'on':''}" style="background:${smcol(m)};color:#3b2d24;${packWho===m?'outline:2px solid var(--ink)':''}" data-a="pwho" data-v="${esc(m)}"><b>${esc(m)}</b>${all.filter(x=>(x.ppl||[]).some(p=>p.n===m&&!p.done)).length} 待辦</button>`).join('')}</div>`;
- h+=`<div class="frm"><label>➕ 新增項目</label><div class="in"><input id="n-in" placeholder="輸入項目名稱，例：洗面乳"></div>${k==='pack'?`<label>放在哪個分類</label><div class="in"><select id="n-g">${gs.map(g=>`<option>${esc(g)}</option>`).join('')}<option value="__new">＋新增分類…</option></select></div>`:''}`;
+ h+=`<details class="acc"><summary>＋ 新增項目</summary><div class="frm" style="border:0;margin:0"><label>➕ 新增項目</label><div class="in"><input id="n-in" placeholder="輸入項目名稱，例：洗面乳"></div>${k==='pack'?`<label>放在哪個分類</label><div class="in"><select id="n-g">${gs.map(g=>`<option>${esc(g)}</option>`).join('')}<option value="__new">＋新增分類…</option></select></div>`:''}`;
  if(k==='pack')h+=`<label>誰要帶（勾選的人各自一份、各自打勾；都不勾＝共用一份）</label><div class="mem">${M.map(m=>`<label class="mc" style="background:${smcol(m)};color:#3b2d24"><input type="checkbox" class="pk" value="${esc(m)}" checked> ${esc(m)}</label>`).join('')}</div>
   <div class="in"><select id="n-by"><option value="">共用時：誰帶（可不選）</option>${M.map(m=>`<option>${esc(m)}</option>`).join('')}</select></div>`;
- h+=`<div class="in"><button class="btn p" data-a="addli" data-v="${k}" style="flex:1">＋ 新增</button></div>${k==='pack'&&all.some(x=>!(x.ppl&&x.ppl.length)&&x.mode!=='shared')?`<div class="in"><button class="btn" data-a="packall" style="flex:1">👥 舊項目全部改成「每人各一份」</button></div>`:''}</div>`;
+ h+=`<div class="in"><button class="btn p" data-a="addli" data-v="${k}" style="flex:1">＋ 新增</button></div>${k==='pack'&&all.some(x=>!(x.ppl&&x.ppl.length)&&x.mode!=='shared')?`<div class="in"><button class="btn" data-a="packall" style="flex:1">👥 舊項目全部改成「每人各一份」</button></div>`:''}</div></details>`;
  gs.forEach(g=>{const its=all.map((x,i)=>({x,i})).filter(o=>(o.x.g||'其他用品')===g&&mine(o.x));if(!its.length)return;const d=its.filter(o=>o.x.done).length;
   if(k==='pack')h+=`<div class="sec">${esc(g)} <span class="pill">${d}/${its.length}</span></div>`;
-  h+=its.map(({x,i})=>`<div class="row ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} data-a="chk" data-k="${k}" data-v="${i}">
- <span class="tx"><span style="color:${PAL[x.c||0]}">${esc(x.text)}</span>${(x.ppl&&x.ppl.length)?`<div class="mem" style="margin:4px 0 0">${x.ppl.map((p,pi)=>`<button class="mc" style="background:${smcol(p.n)};color:#3b2d24;${p.done?'border:2px solid #2f9e63':''}" data-a="ppack" data-v="${i}" data-k="${pi}">${p.done?'✓':'○'} ${esc(p.n)}</button>`).join('')}</div>`:(x.by?`<div class="sub">👤 ${esc(x.by)} 帶</div>`:'')}</span>
- <button class="x" style="position:static" data-a="${k==='pack'?'editk':'edit'}" data-k="${k}" data-v="${i}" aria-label="編輯">✏️</button>
- <button class="dot" style="background:${PAL[x.c||0]}" data-a="col" data-k="${k}" data-v="${i}" aria-label="換字體顏色"></button>
- <button class="x" style="position:static" data-a="delli" data-k="${k}" data-v="${i}">×</button></div>`).join('')});
+  h+=its.map(({x,i})=>{const pi=(packWho&&x.ppl)?x.ppl.findIndex(p=>p.n===packWho):-1,solo=pi>=0,dn2=solo?x.ppl[pi].done:x.done;
+  return `<div class="row ${dn2?'done':''}"><input type="checkbox" ${dn2?'checked':''} data-a="${solo?'ppack':'chk'}" data-k="${solo?pi:k}" data-v="${i}">
+ <span class="tx">${esc(x.text)}${(!solo&&x.ppl&&x.ppl.length)?`<div class="mem" style="margin:4px 0 0">${x.ppl.map((p,pj)=>`<button class="mc" style="background:${smcol(p.n)};color:#3b2d24;${p.done?'border:2px solid #2f9e63':''}" data-a="ppack" data-v="${i}" data-k="${pj}">${p.done?'✓':'○'} ${esc(p.n)}</button>`).join('')}</div>`:((!(x.ppl&&x.ppl.length)&&x.by)?`<div class="sub">👤 ${esc(x.by)} 帶</div>`:'')}</span>
+ <button class="x" style="position:static" data-a="${k==='pack'?'editk':'edit'}" data-k="${k}" data-v="${i}" aria-label="編輯">✏️</button></div>`}).join('')});
  return h}
 const SC=['#fde0e4','#f6d5ec','#d5e3fb','#d5f0dc','#fff1c9','#e5dcf7'];
 const RATE=0.21;
@@ -825,9 +838,7 @@ function foodView(){
   <div class="n">${esc(a.replace(/^D\d\s*/,''))}<small>${a.slice(0,2)}・${its.length} 間</small></div><span class="pill">${d}/${its.length}</span><span class="chev">⌄</span></div>
   <div class="sb">${its.map(({x,i})=>`<div class="it ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} data-a="chk" data-k="food" data-v="${i}">
    <div class="ph" data-a="openf" data-v="${i}" style="${x.img?'':'background:linear-gradient(135deg,var(--spot),var(--y));font-size:28px'}">${x.img?`<img class="cv" src="${x.img}" alt="">`:foodEm(x)}</div>
-   <div style="flex:1;min-width:0;cursor:pointer" data-a="openf" data-v="${i}"><div class="nm2">${esc(x.name)}</div>${x.intro?`<div class="intro">${esc(x.intro)}</div>`:''}${x.dish?`<div class="sub">必點：${esc(x.dish)}</div>`:''}
-   ${x.price?`<span class="pr pj">${esc(x.price)}</span>`:''}${x.tl?`<span class="pr ps">⭐ Tabelog ${esc(x.tl)}</span>`:''}<span class="pr pv">📖 影片・食記・評比</span></div>
-   <button class="x" style="position:static" data-a="delli" data-k="food" data-v="${i}">×</button></div>`).join('')}</div></div>`});
+   <div style="flex:1;min-width:0;cursor:pointer" data-a="openf" data-v="${i}"><div class="nm2">${esc(x.name)}</div><div class="sub">${[x.dish?'必點 '+esc(x.dish):'',x.price?esc(x.price):'',x.tl?'⭐ '+esc(x.tl):''].filter(Boolean).join('・')}</div></div></div>`).join('')}</div></div>`});
  return h}
 function collView(){
  const L=S.coll,dn=L.filter(x=>x.done).length;
@@ -892,7 +903,7 @@ function onClick(e){
   <label>分類</label><select id="k-g">${gs.map(g=>`<option ${g===(x.g||'其他用品')?'selected':''}>${esc(g)}</option>`).join('')}<option value="__new">＋新增分類…</option></select>
   <label>誰要帶（勾選的人各自一份；都不勾＝共用一份）</label>${M.map(m=>{const p=pm[m];return `<div class="sr krow" data-m="${esc(m)}"><label class="mc" style="background:${smcol(m)};color:#3b2d24"><input type="checkbox" class="kw" ${p?'checked':''}> ${esc(m)}</label><label class="mc"><input type="checkbox" class="kd" ${p&&p.done?'checked':''}> 已準備</label></div>`}).join('')}
   <label>共用時：誰帶</label><select id="k-by"><option value="">不指定</option>${M.map(m=>`<option ${x.by===m?'selected':''}>${esc(m)}</option>`).join('')}</select>
-  <div class="btns"><button class="btn p" data-a="savek" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
+  <div class="btns"><button class="btn p" data-a="savek" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button><button class="btn" data-a="delk" data-v="${v}">🗑 刪除</button></div></div>`;showSheet()}
  else if(a==='savek'){const x=S.pack[+v],nm=$('#k-nm').value.trim();if(!nm){alert('名稱不能空白');return}let g=$('#k-g').value;if(g==='__new')g=(prompt('新分類名稱')||'').trim()||x.g;
   x.text=nm;x.g=g;const rows=[...document.querySelectorAll('.krow')];
   if(rows.length){const np=[];rows.forEach(r=>{if(r.querySelector('.kw').checked)np.push({n:r.dataset.m,done:!!r.querySelector('.kd').checked})});x.ppl=np;x.mode=np.length?'each':'shared'}
@@ -936,12 +947,17 @@ function onClick(e){
   <div class="btns"><button class="btn p" data-a="flsave" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
  else if(a==='flsave'){const f=S.flights[+v];if(!$('#fl-d').value||!$('#fl-t').value){toast('請填日期與起飛時間');return}f.date=$('#fl-d').value;f.no=$('#fl-n').value.trim();f.route=$('#fl-r').value.trim();f.time=$('#fl-t').value;f.refund=$('#fl-f').checked;f.note=$('#fl-m').value.trim();$('#sheet').classList.remove('show');save()}
  else if(a==='cycg'){const x=S.items[day][+v];x.grp=!x.grp?'A':(x.grp==='A'?'B':'');save()}
+ else if(a==='sgrp'){showGrp=!showGrp;R()}
+ else if(a==='delt'){const x=S.items[day][+v];if(confirm('確定要刪除「'+x.name+'」嗎？')){S.items[day].splice(+v,1);$('#sheet').classList.remove('show');save()}}
+ else if(a==='delk'){const x=S.pack[+v];if(confirm('確定要刪除「'+x.text+'」嗎？')){S.pack.splice(+v,1);$('#sheet').classList.remove('show');save()}}
+ else if(a==='delshop'){const x=S.shop[+v];if(confirm('確定要刪除「'+x.text+'」嗎？')){if(S.simg[x.id])S.simg[x.id]=[];S.shop.splice(+v,1);$('#sheet').classList.remove('show');save()}}
+ else if(a==='delfd'){const x=S.food[+v];if(confirm('確定要刪除「'+x.name+'」嗎？')){S.food.splice(+v,1);$('#sheet').classList.remove('show');save()}}
  else if(a==='tgrp'){tripGrp=v;R()}
  else if(a==='gname'){const a1=prompt('A 組名稱（例：俊甫＆雅逢）',S.gl.A);if(a1===null)return;const b1=prompt('B 組名稱（例：柏成＆雅靜）',S.gl.B);if(b1===null)return;S.gl={A:a1.trim()||'A組',B:b1.trim()||'B組'};save()}
  else if(a==='editt'){const x=S.items[day][+v];$('#sheet').innerHTML=`<div class="pane"><h2>編輯行程</h2><label>時間</label><input id="et-time" type="time" value="${esc(x.time)}">
   <label>名稱</label><input id="et-name" value="${esc(x.name)}"><label>行程說明</label><input id="et-note" value="${esc(x.note||'')}"><label>交通提醒</label><input id="et-tr" value="${esc(x.tr||'')}">
   <label>哪一組去</label><select id="et-grp"><option value="">全員一起</option><option value="A" ${x.grp==='A'?'selected':''}>${esc(S.gl.A)}</option><option value="B" ${x.grp==='B'?'selected':''}>${esc(S.gl.B)}</option></select>
-  <div class="btns"><button class="btn p" data-a="savet" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
+  <div class="btns"><button class="btn p" data-a="savet" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button><button class="btn" data-a="delt" data-v="${v}">🗑 刪除</button></div></div>`;showSheet()}
  else if(a==='savet'){const x=S.items[day][+v],n=$('#et-name').value.trim();if(!n||!$('#et-time').value){toast('請填時間與名稱');return}
   x.time=$('#et-time').value;x.name=n;x.note=$('#et-note').value.trim();x.tr=$('#et-tr').value.trim();x.grp=$('#et-grp').value;S.items[day].sort((p,q)=>p.time.localeCompare(q.time));$('#sheet').classList.remove('show');save()}
  else if(a==='tog'){openS[v]=!openS[v];R()}
@@ -967,7 +983,7 @@ function onClick(e){
   <div class="sec">⭐ Tabelog 評比</div>
   <a class="lk" target="_blank" rel="noopener" href="https://tabelog.com/rst/rstsearch?sw=${enc(q)}">🍙 在 Tabelog 搜尋「${esc(q)}」看評分</a>
   <a class="lk" target="_blank" rel="noopener" href="https://s.tabelog.com/tw/">🌐 Tabelog 台灣版首頁</a>
-  <div class="btns"><button class="btn p" data-a="settl" data-v="${v}">✏️ ${x.tl?'修改':'填寫'} Tabelog 評分</button></div></div>`;showSheet()}
+  <div class="btns"><button class="btn p" data-a="settl" data-v="${v}">✏️ ${x.tl?'修改':'填寫'} Tabelog 評分</button><button class="btn" data-a="delfd" data-v="${v}">🗑 刪除這間</button></div></div>`;showSheet()}
  else if(a==='settl'){const x=S.food[+v],t=prompt('填入 Tabelog 評分（例：3.58，可留空）',x.tl||'');if(t===null)return;x.tl=t.trim();$('#sheet').classList.remove('show');save()}
  else if(a==='delfph'){if(confirm('確定要刪除這張照片嗎？')){delete S.food[+v].img;$('#sheet').classList.remove('show');save()}}
  else if(a==='delph'){if(confirm('確定要刪除這張照片嗎？')){delete S.shop[+v].img;$('#sheet').classList.remove('show');save()}}
@@ -983,7 +999,7 @@ function onClick(e){
   <label>備註</label><input id="e-note" value="${esc(x.note||'')}">
   <label>誰要買（勾選＋數量＋是否已買）</label>
   ${M.length?M.map(m=>{const p=pm[m];return `<div class="sr prow" data-m="${esc(m)}"><label class="mc" style="background:${smcol(m)};color:#3b2d24"><input type="checkbox" class="pw" ${p?'checked':''}> ${isP(m)?'🛒 ':''}${esc(m)}</label>${isP(m)?`<select class="pb" style="max-width:110px"><option value="">誰幫買？</option>${S.sm.filter(z=>!isP(z)).map(z=>`<option ${p&&p.by===z?'selected':''}>${esc(z)}</option>`).join('')}</select>`:''}<input class="pq" type="number" min="1" value="${p?(+p.q||1):1}" style="max-width:64px"><label class="mc"><input type="checkbox" class="pd" ${p&&p.done?'checked':''}> 已買</label></div>`}).join(''):'<div class="sub">還沒有成員，請先在購物表單或記帳分頁新增成員</div>'}
-  <div class="btns"><button class="btn p" data-a="saveshop" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
+  <div class="btns"><button class="btn p" data-a="saveshop" data-v="${v}">儲存</button><button class="btn" data-a="close">取消</button><button class="btn" data-a="delshop" data-v="${v}">🗑 刪除</button></div></div>`;showSheet()}
  else if(a==='saveshop'){const x=S.shop[+v],nm=$('#e-nm').value.trim();if(!nm){alert('商品名稱不能空白');return}
   x.text=nm;x.store=$('#e-st').value;x.jp=$('#e-jp').value.replace(/[^\d.]/g,'');x.jt=$('#e-jt').value;x.qty=Math.max(1,+$('#e-qty').value||1);x.tw=$('#e-tw').value.replace(/[^\d.]/g,'');x.note=$('#e-note').value.trim();
   const rows=[...document.querySelectorAll('.prow')];
