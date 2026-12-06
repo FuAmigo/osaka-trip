@@ -213,7 +213,7 @@ const ITIN0=()=>{_i=0;return {
  J('food','12:15','551蓬萊 豚饅 午餐','551蓬萊 難波','現場吃完，不要帶走','45 分','難波站周邊分店',{story:'大阪靈魂小吃。依台灣檢疫規定，日本豬肉製品通常不可攜帶入境，請現場吃完。',eat:['豚饅'],menu:['豚まん','焼売'],ticket:'約 ¥500–1,000'}),
  J('transit','13:15','取行李 → 前往關西機場（BR129 18:10）','南海 難波駅','建議 14:45 前到機場，先辦退稅再託運','車程約 40 分','約 14:00 搭南海 Rapi:t（約 40 分）；到機場先到退稅機，再去長榮櫃檯',{story:'BR129 18:10 起飛。退稅海關確認要在託運前完成，詳細時間表在行李頁的「航班」。'})]}};
 const EM={'關西機場（抵達）':'✈️','飯店放行李':'🏨','丸美衣料 太子店':'👗','通天閣・新世界':'🗼','阿倍野展望台（HARUKAS 300）':'🌇','心齋橋筋商店街':'🛍️','道頓堀':'🦀','錦市場':'🍢','宇治老街（抹茶午餐）':'🍵','平等院':'⛩️','任天堂博物館':'🍄','京都寶可夢中心':'⚡','勝尾寺':'🎎','天保山市場 午餐':'🍤','天保山海遊館':'🐋','梅田':'🌃','KKday 一日遊 集合':'🚌','二條城':'🏰','嵐山（渡月橋・竹林小徑・和服森林・野宮神社）':'🎋','KKday 集合：日本橋（近鐵日本橋 2 號出口）':'🚌','嵐山':'🎋','金閣寺':'🏯','返回大阪':'🚌','難波八阪神社':'🦁','老爺爺蛋糕 難波本店':'🧀','退房、寄放行李':'🧳','難波周邊最後採買':'🛍️','551蓬萊 豚饅 午餐':'🥟','取行李 → 前往關西機場（BR129 18:10）':'✈️'};
-const VER='v33';
+const VER='v34';
 const gq=(q,l)=>`https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=qdr:y${l?'&lr='+l:''}`;
 const FE=[['章魚','🐙'],['大阪燒','🥞'],['蟹','🦀'],['螃蟹','🦀'],['起司','🧀'],['串炸','🍢'],['玉子','🍳'],['甜甜圈','🍩'],['抹茶','🍵'],['湯豆腐','🍲'],['豚饅','🥟'],['肉包','🥟'],['可樂餅','🍘'],['霜淇淋','🍦'],['拉麵','🍜'],['食堂','🏮'],['蛋糕','🍰']];
 const foodEm=x=>{const t=(x.name||'')+(x.dish||'');const m=FE.find(e=>t.includes(e[0]));return m?m[1]:'🍽️'};
@@ -501,7 +501,7 @@ exp:[],line:''});
 
 /* ============ 狀態與同步 ============ */
 const $=s=>document.querySelector(s);
-let showGrp=false,tripGrp='',packWho='',shopWho='',hcat='all',hq='',shopMode='list',conn=false,ready=false,lastSync='',shadow={},openS={},S=null,tab='trip',day=0,ref=null,online=false;
+let pendingHk='',showGrp=false,tripGrp='',packWho='',shopWho='',hcat='all',hq='',shopMode='list',conn=false,ready=false,lastSync='',shadow={},openS={},S=null,tab='trip',day=0,ref=null,online=false;
 const LKEY='osaka-kyoto-trip';
 const room=new URLSearchParams(location.search).get('room')||'trip-k7m2x9';
 const arr=v=>v?Object.values(v):[];
@@ -588,7 +588,7 @@ function R(keep){const snap=keep?formSnap():null;
  else if(tab==='food')h+=foodView();
  else if(tab==='coll')h+=collView();
  else h+=(tab==='pack'?packInfo():'')+listView(tab);
- $('#app').innerHTML=h;if(snap)formRestore(snap);tick();
+ $('#app').innerHTML=h;if(snap)formRestore(snap);if(tab==='shop'&&shopMode==='list'&&$('#s-sug')&&$('#s-name'))$('#s-sug').innerHTML=sugHTML($('#s-name').value);tick();
  if(tab==='trip')weather(day);
 }
 function tick(){const e=$('#clk');if(!e)return;const f=z=>new Date().toLocaleTimeString('zh-TW',{timeZone:z,hour:'2-digit',minute:'2-digit',hour12:false});
@@ -713,7 +713,9 @@ function taxOf(x,q){const t=TXL[x.jt]||TXL.ex10,r=t[1],p=(+x.jp||0)*(q===undefin
 const netOf=(x,q)=>{const t=taxOf(x,q);return S.refund!==false?t.ex:t.inc};
 function shopView(){
  const done=S.shop.filter(x=>x.done).length,ref=S.refund!==false,unb=S.shop.filter(x=>!x.done);
- const HG=histGroups(),hh=t=>{t=(t||'').trim().toLowerCase();if(t.length<2)return'';const g=HG.find(g=>g.name.toLowerCase().includes(t));if(!g)return'';return `<span class="pr pv" data-a="hjump" data-v="${esc(g.name)}">📈 歷史最低 NT$${Math.round(hcalc(g.min).unit)}・${esc(g.min.p||'')}</span>`};
+ const HG=histGroups(),hh=(x,i)=>{let g=x.hk?HG.find(g=>g.name===x.hk):null;if(!g){const m=histMatches(x.text,HG,1)[0];if(m&&m.score>=.6)g=m.g}
+  if(!g)return `<span class="pr" data-a="lnk" data-v="${i}">🔗 連結比價</span>`;
+  return `<span class="pr pv" data-a="hjump" data-v="${esc(g.name)}">📈 歷史最低 NT$${Math.round(hcalc(g.min).unit)}・${esc(g.min.p||'')}</span><span class="pr" data-a="lnk" data-v="${i}">🔗${x.hk?' 已連結':''}</span>`};
  const pay=S.shop.reduce((a,x)=>a+taxOf(x).inc*fr(x),0),aft=S.shop.reduce((a,x)=>a+taxOf(x).ex*fr(x),0),Y=n=>'¥'+Math.round(n).toLocaleString(),T=n=>'NT$ '+Math.round(n*RATE).toLocaleString();
  const opts=S.stores.map(s=>`<option>${esc(s)}</option>`).join(''),txo=Object.entries(TXL).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join('');
  const pxs=S.sm.filter(isP).map(m=>{let n=0,got=0,inc=0,ex=0;S.shop.forEach(x=>(x.ppl||[]).forEach(p=>{if(p.n!==m)return;n++;if(p.done)got++;const t=taxOf(x,+p.q||1);inc+=t.inc;ex+=t.ex}));return{m,n,got,inc,ex}}).filter(r=>r.n);
@@ -733,7 +735,7 @@ function shopView(){
  <div class="days" style="padding:4px 4px 8px 0"><button class="chip ${!shopWho?'on':''}" data-a="swho" data-v=""><b>全部</b>大家</button>${S.sm.map(m=>`<button class="chip ${shopWho===m?'on':''}" style="background:${smcol(m)};color:#3b2d24;${shopWho===m?'outline:2px solid var(--ink)':''}" data-a="swho" data-v="${esc(m)}"><b>${isP(m)?'🛒 ':''}${esc(m.replace('（代購）',''))}</b>${S.shop.filter(x=>(x.ppl||[]).some(p=>p.n===m&&!p.done)).length} 待買</button>`).join('')}</div>
  <div class="frm"><label>新增商品</label>
   <div class="in"><select id="s-store">${opts}</select></div>
-  <div class="in"><input id="s-name" placeholder="商品名稱"></div>
+  <div class="in"><input id="s-name" placeholder="商品名稱" oninput="document.querySelector('#s-sug').innerHTML=sugHTML(this.value)"></div><div id="s-sug"></div>
   <label>誰要買（可多選；同一項大家各自記錄買了沒）</label>
   <div class="mem">${S.sm.map(m=>`<label class="mc" style="background:${smcol(m)};color:#3b2d24"><input type="checkbox" class="sw" value="${esc(m)}"> ${isP(m)?'🛒 ':''}${esc(m)}</label>`).join('')||'<span class="sub">還沒有成員，先新增一位</span>'}<button class="btn" data-a="addmem2">＋ 新增成員</button><button class="btn" data-a="addproxy" style="background:#ffe3c2;color:#3b2d24">🛒 新增代購者</button></div>
   <details class="tips"><summary>管理購物人員・選底色（夫妻可共用一個名字）</summary><div class="mem">${S.sm.map((m,i)=>`<span class="mc" style="background:${smcol(m)};color:#3b2d24"><input type="color" value="${smcol(m)}" data-smc="${esc(m)}" title="選擇底色" style="width:26px;height:26px;padding:0;border:0;background:none">${isP(m)?'🛒 ':''}${esc(m)} <button class="x" style="position:static;font-size:16px" data-a="delsm" data-v="${i}">×</button></span>`).join('')}</div></details>
@@ -760,7 +762,7 @@ function shopView(){
     ${x.jp?`<span class="pr pj" data-a="editp" data-v="${i}">日本標價 ¥${(+x.jp).toLocaleString()}${q>1?' × '+q:''}（${(TXL[x.jt]||TXL.ex10)[0]}）</span><span class="pr" data-a="editp" data-v="${i}">含稅 ${Y(t.inc)}</span><span class="pr pt" data-a="editp" data-v="${i}">${ref?'退稅後':'實付'} ${Y(netOf(x,q))}・約 ${T(netOf(x,q))}</span>`:''}
     ${x.tw?`<span class="pr pt" data-a="editp" data-v="${i}">台灣 NT$${(+x.tw).toLocaleString()}</span>`:''}
     ${sv!==null?`<span class="pr ${sv>0?'ps':''}">${sv>0?'日本省 NT$'+sv.toLocaleString()+(ref?'（含退稅）':''):'台灣較便宜'}</span>`:''}
-    ${hh(x.text)}${x.note?`<span class="pr" data-a="editp" data-v="${i}">📝 ${esc(x.note)}</span>`:''}${(!x.jp&&!x.tw)?`<span class="pr" data-a="editp" data-v="${i}">＋填價格</span>`:''}</div>
+    ${hh(x,i)}${x.note?`<span class="pr" data-a="editp" data-v="${i}">📝 ${esc(x.note)}</span>`:''}${(!x.jp&&!x.tw)?`<span class="pr" data-a="editp" data-v="${i}">＋填價格</span>`:''}</div>
     <button class="dot" style="background:${PAL[x.c||0]}" data-a="col" data-k="shop" data-v="${i}" aria-label="換字體顏色"></button>
     <button class="x" style="position:static" data-a="editp" data-v="${i}" aria-label="編輯全部資訊">✏️</button><button class="x" style="position:static" data-a="delli" data-k="shop" data-v="${i}">×</button></div>`}).join(''):'<div class="sub">這家店還沒有商品</div>'}
    <button class="btn" data-a="delstore" data-v="${si}" style="margin-top:6px">刪除此店家</button></div></div>`});
@@ -778,6 +780,21 @@ function hclass(x){const n=x.n||'',p=x.p||'';
  if(/寶可夢|吉伊卡娃|卡比|大耳狗|瑪利歐|奧特曼|貓咪|富士山|公仔|盒玩|鑰匙圈|吊飾|娃娃|積木|Tomica|四驅|一番賞|玩具|小八|徽章|護照套|洗澡球|沐浴球|紗布巾|髮夾|爆米花桶|貼紙|磁鐵|絨毛|卡牌|包頭髮巾/.test(n))return'toy';
  if(/藥妝/.test(p))return'drug';return'other'}
 const hinc=x=>x.t?x.pr:x.pr*1.1,hfy=(x,n)=>x.c==='TWD'?'NT$'+Math.round(n*10)/10:'¥'+Math.round(n).toLocaleString();
+const NZC={};
+function nz(s){s=s||'';if(NZC[s]!==undefined)return NZC[s];return NZC[s]=s.toLowerCase().replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[（(].*?[）)]/g,'').replace(/[\s\-_・·.,，。！!？?\/／\\]/g,'')}
+const bgm=s=>{const o=new Set();for(let i=0;i<s.length-1;i++)o.add(s.slice(i,i+2));return o};
+function hscore(q,name){const a=nz(q),b=nz(name);if(a.length<2||b.length<2)return 0;if(a===b)return 1;
+ const A=bgm(a),B=bgm(b);let c=0;A.forEach(x=>{if(B.has(x))c++});const dice=(A.size+B.size)?2*c/(A.size+B.size):0;
+ if(a.includes(b)||b.includes(a))return .6+.4*Math.min(a.length,b.length)/Math.max(a.length,b.length);return dice}
+function histMatches(q,G,n){G=G||histGroups();const t=(q||'').trim();if(!t)return G.slice(0,n).map(g=>({g,score:0}));
+ const lt=t.toLowerCase();return G.map(g=>({g,score:Math.max(hscore(t,g.name),g.name.toLowerCase().includes(lt)?.5:0)})).filter(m=>m.score>=.3).sort((x,y)=>y.score-x.score).slice(0,n)}
+function sugHTML(q){if((q||'').trim().length<2)return'';const ms=histMatches(q,histGroups(),4).filter(m=>m.score>=.35);
+ if(!ms.length)return'<div class="sub">比價紀錄裡沒有找到相近的商品</div>';
+ return `<div class="sub">📈 比價紀錄裡可能是這些，點一下連結：</div><div class="mem">${ms.map(m=>`<button class="mc" style="display:block;text-align:left;${pendingHk===m.g.name?'background:var(--y)':''}" data-a="sugpick" data-v="${esc(m.g.name)}">${pendingHk===m.g.name?'✓ ':''}${esc(m.g.name)}<br><span class="sub">最低 NT$${Math.round(hcalc(m.g.min).unit)}・${esc(m.g.min.p||'未填地點')}</span></button>`).join('')}</div>`}
+function lnkList(i,q){const ms=histMatches(q,histGroups(),20);return ms.length?ms.map(m=>`<div class="it" style="cursor:pointer" data-a="lnkset" data-v="${i}" data-k="${esc(m.g.name)}"><div style="flex:1;min-width:0"><div class="nm2">${esc(m.g.name)}</div><div class="sub">最低 NT$${Math.round(hcalc(m.g.min).unit)}・${esc(m.g.min.p||'未填地點')}・${m.g.a.length} 筆</div></div></div>`).join(''):'<div class="sub" style="text-align:center;padding:14px">沒有找到，換個關鍵字試試</div>'}
+function lnkSheet(i){const x=S.shop[i];$('#sheet').innerHTML=`<div class="pane"><h2>連結比價紀錄</h2><div class="sub">${esc(x.text)}${x.hk?'・目前連結：'+esc(x.hk):'・目前是自動比對'}</div>
+ <input id="lk-q" value="${esc(x.text)}" placeholder="搜尋比價商品…" oninput="document.querySelector('#lk-list').innerHTML=lnkList(${i},this.value)"><div id="lk-list" style="margin-top:8px">${lnkList(i,x.text)}</div>
+ <div class="btns">${x.hk?`<button class="btn" data-a="lnkclr" data-v="${i}">解除連結（改回自動）</button>`:''}<button class="btn" data-a="close">關閉</button></div></div>`;showSheet()}
 function hcard(g){const key='h:'+g.name.trim().toLowerCase(),c=hcalc(g.min),lc=hcalc(g.a[0]),diff=g.a.length>1&&c.unit>0?Math.round((lc.unit/c.unit-1)*100):null,ck=g.a[0].cat||'other',cl=HC.find(x=>x[0]===ck)||HC[6];
  return `<div class="store ${openS[key]?'open':''}"><div class="sh" data-a="tog" data-v="${esc(key)}"><div class="bdg" style="background:var(--spot)">${cl[1]}</div>
   <div class="n">${esc(g.name)}<small>最低 未稅 ${hfy(g.min,c.ex)}｜含稅${g.min.t?'':'≈'} ${hfy(g.min,hinc(g.min))}</small><small>未稅台幣單價 NT$${c.unit.toFixed(1)}・${esc(g.min.p||'未填地點')}</small></div><span class="pill">${g.a.length}</span><span class="chev">⌄</span></div>
@@ -954,6 +971,10 @@ function onClick(e){
  else if(a==='delk'){const x=S.pack[+v];if(confirm('確定要刪除「'+x.text+'」嗎？')){S.pack.splice(+v,1);$('#sheet').classList.remove('show');save()}}
  else if(a==='delshop'){const x=S.shop[+v];if(confirm('確定要刪除「'+x.text+'」嗎？')){if(S.simg[x.id])S.simg[x.id]=[];S.shop.splice(+v,1);$('#sheet').classList.remove('show');save()}}
  else if(a==='delfd'){const x=S.food[+v];if(confirm('確定要刪除「'+x.name+'」嗎？')){S.food.splice(+v,1);$('#sheet').classList.remove('show');save()}}
+ else if(a==='sugpick'){pendingHk=(pendingHk===v)?'':v;$('#s-sug').innerHTML=sugHTML($('#s-name').value)}
+ else if(a==='lnk')lnkSheet(+v);
+ else if(a==='lnkset'){S.shop[+v].hk=k;$('#sheet').classList.remove('show');save()}
+ else if(a==='lnkclr'){S.shop[+v].hk='';$('#sheet').classList.remove('show');save()}
  else if(a==='tgrp'){tripGrp=v;R()}
  else if(a==='gname'){const a1=prompt('A 組名稱（例：俊甫＆雅逢）',S.gl.A);if(a1===null)return;const b1=prompt('B 組名稱（例：柏成＆雅靜）',S.gl.B);if(b1===null)return;S.gl={A:a1.trim()||'A組',B:b1.trim()||'B組'};save()}
  else if(a==='editt'){const x=S.items[day][+v];$('#sheet').innerHTML=`<div class="pane"><h2>編輯行程</h2><label>時間</label><input id="et-time" type="time" value="${esc(x.time)}">
@@ -1029,10 +1050,10 @@ async function addShop(){const t=$('#s-name').value.trim();if(!t){toast('請先�
  if(ex){openS[st]=true;R(true)}
  if(ex&&confirm('「'+ex.text+'」已經在「'+ex.store+'」裡了（想買的人：'+ex.ppl.map(p=>p.n).join('、')+'）。\n按「確定」＝把你們加進這一項的想買名單（同一項，各自記錄買了沒）\n按「取消」＝另外新增一筆')){
   ppl.forEach(p=>{const o=ex.ppl.find(y=>y.n===p.n);if(o)o.q=p.q;else ex.ppl.push(p)});ex.done=ex.ppl.every(p=>p.done);openS[st]=true;save();return}
- const x={id:Date.now()+'',store:st,text:t,jp:$('#s-jp').value,tw:$('#s-tw').value,jt:$('#s-jt').value,qty:q,note:$('#s-note').value.trim(),ppl,done:false,c:0};
+ const x={id:Date.now()+'',hk:pendingHk,store:st,text:t,jp:$('#s-jp').value,tw:$('#s-tw').value,jt:$('#s-jt').value,qty:q,note:$('#s-note').value.trim(),ppl,done:false,c:0};
  const ims=[];for(const f of fl){const m=await squeeze(f);if(m)ims.push(m)}
  if(ims.length)S.simg[x.id]=ims;
- openS[st]=true;S.shop.push(x);save()}
+ pendingHk='';openS[st]=true;S.shop.push(x);save()}
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.dataset&&t.dataset.smc!==undefined){S.smc[t.dataset.smc]=t.value;save();return}
  if(t.dataset&&t.dataset.fph!==undefined&&t.files[0]){const m=await squeeze(t.files[0]);const it=S.food[+t.dataset.fph];if(m&&it){it.img=m;$('#sheet').classList.remove('show');save()}return}
