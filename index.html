@@ -184,16 +184,23 @@ const I=(type,time,name,jp,note,g)=>({id:Math.random().toString(36).slice(2,9),t
 let _i=0;const J=(type,time,name,jp,note,stay,tr,g)=>({id:'j'+(_i++),type,time,name,jp,note,tr,g:{stay,...g}});
 const OLDN=new Set(['關西機場 → 難波','道頓堀・固力果跑跑人','章魚燒 たこ家道頓堀くくる','大阪城天守閣','黑門市場','梅田藍天大廈空中庭園','伏見稻荷大社','錦市場','清水寺','嵐山竹林小徑','嵯峨野湯豆腐','金閣寺','心齋橋筋商店街','551蓬萊 豚饅','難波 → 關西機場']);
 const ITIN0=()=>{_i=0;return {
-0:[J('transit','10:20','關西機場（抵達）','關西国際空港駅','BR178 06:30 桃園起飛，約 10:20 抵達（日本比台灣快 1 小時）','約 70 分（入境、領行李）','入境、領行李、買交通卡後，到南海電鐵站搭車',{story:'早班機抵達，下午時間很充裕，但整天很滿，記得保留體力。',buf:'預留 60–90 分：入境審查、領行李、買 ICOCA、換錢',gift:['ICOCA 交通卡（或手機綁 Suica）']}),
+0:[J('transit','02:20','機場接送來接（桃園機場）','桃園國際機場','12/16 凌晨 02:20 接送來接','約 60–70 分車程','依接送公司安排，預計 03:20–03:40 到機場',{buf:'前一晚把護照、eSIM、行李先備好；02:20 前 15 分鐘就下樓等；接送遲到就改叫計程車，先存好電話',story:'接送時間請再跟接送公司確認一次。'}),
+ J('transit','03:40','抵達桃園機場、託運（BR178）','桃園國際機場','建議 04:00 前完成報到託運','約 2 小時 50 分（到起飛）','詳細時間表在行李頁「航班」',{buf:'預留 20 分：櫃檯排隊；報到最晚 05:30',story:'長榮櫃檯通常起飛前 2–3 小時開始辦理報到。'}),
+ J('transit','06:30','BR178 起飛（桃園 → 關西）','桃園國際機場','06:30 起飛，約 10:20 抵達日本（日本比台灣快 1 小時）','約 3 小時','登機門約 05:50 前到',{buf:'05:50 前到登機門；飛機上盡量補眠，下午行程很滿'}),
+ J('transit','10:20','關西機場（抵達）','關西国際空港駅','入境、領行李','約 70 分（入境、領行李）','入境、領行李、買交通卡後，到南海電鐵站搭車',{story:'下午時間充裕，但整天很滿，記得保留體力。',buf:'預留 60–90 分：入境審查、領行李、買 ICOCA、換錢',gift:['ICOCA 交通卡（或手機綁 Suica）']}),
  J('transit','11:30','搭南海電鐵到難波','南海 難波駅','Rapi:t 約 40 分，直達難波','約 40 分車程','關西機場站搭南海電鐵到難波站',{buf:'預留 20 分：買票、候車；Rapi:t 是指定席，先看時刻表',ticket:'Rapi:t 約 ¥1,490（以官網為準）'}),
- J('transit','12:15','難波站寄放行李','南海難波站 2F 中央改札口 コインロッカー','寄放地點詳見行李頁「難波站附近寄放行李」','約 30 分','在南海難波站內，找中央改札口',{buf:'預留 30 分：大型置物櫃可能滿，備案是愛電王 4F 或難波御堂筋 HALL 8F；記得拍下櫃號與取件條碼',story:'住宿 16:00 才能入住，先寄放在難波站，晚上逛完再取，回住宿比較順。'}),
+ J('transit','12:15','難波站寄放行李','南海難波站 2F 中央改札口 コインロッカー','寄放地點詳見行李頁「難波站附近寄放行李」','約 30 分','在南海難波站內，找中央改札口',{buf:'預留 30 分：大型置物櫃可能滿，備案是愛電王 4F 或難波御堂筋 HALL 8F；記得拍下櫃號與取件條碼',story:'住宿 16:00 才能入住，先寄放在難波站，晚上逛完再取。'}),
  J('food','12:50','午餐：お好み鉄板酒場 どら十（Dorajyu）','お好み鉄板酒場 どら十','大阪燒、鐵板料理','約 60 分','難波站周邊，請用導航確認',{buf:'預留 20 分：中午可能排隊，先查營業時間',eat:['大阪燒','鐵板料理'],ticket:'午餐約 ¥1,000–2,000（以現場為準）'}),
- J('spot','14:00','丸美衣料 太子店','丸美衣料 太子店','18:00 打烊，建議 17:00 前結帳','約 60 分','位於西成區太子一帶，與通天閣同區，請用導航確認最近車站',{buf:'預留 20 分：路線不熟、找店面；先看營業時間',story:'已知 18:00 打烊，所以排在下午。',see:['冬季保暖衣物區','特價區'],gift:['發熱衣、外套（依現場貨）']}),
- J('spot','15:15','通天閣','通天閣','大阪地標，展望台可摸比利肯','約 60 分','地鐵「動物園前」站步行約 5–10 分',{buf:'預留 15 分：買票排隊',story:'新世界的象徵，展望台可摸比利肯（Billiken）腳底祈福。',see:['通天閣展望台＋摸比利肯'],gift:['比利肯小物'],ticket:'展望台約 ¥1,200–1,500（以官網為準）'}),
- J('spot','16:30','新世界本通商店街','新世界本通商店街','串炸、小吃、霓虹街景','約 45 分','通天閣旁，步行即達',{buf:'預留 15 分：串炸店可能排隊',eat:['串炸（だるま、八重勝等老店）'],menu:['牛肉串','蓮藕串','串炸醬汁不可二次沾'],ticket:'邊走邊吃約 ¥1,000–2,000'}),
- J('spot','17:30','阿倍野展望台（HARUKAS 300）','あべのハルカス 展望台 ハルカス300','天黑前後的夜景','約 75 分','動物園前→天王寺站（御堂筋線約 5 分），步行約 3 分',{buf:'預留 20 分：買票、電梯排隊',story:'名稱我依「阿倍野展望台」判斷為 HARUKAS 300，若指別處請告訴我。',ticket:'約 ¥2,000（以官網為準）'}),
- J('spot','19:15','難波・心齋橋商圈・道頓堀商店街','道頓堀','逛街、晚餐，約 21:30 結束','約 2 小時 15 分','阿倍野→天王寺搭御堂筋線到心齋橋約 12 分',{buf:'預留 30 分：晚餐排隊；多數店 21:00 前後陸續打烊，藥妝店營業較晚',see:['心齋橋筋商店街','道頓堀固力果看板','Don Quijote 道頓堀店'],eat:['章魚燒','大阪燒','拉麵'],gift:['藥妝、Pablo 起司塔'],ticket:'免費'}),
- J('transit','21:30','取回行李、回 GN98 住宿','大阪府大阪市浪速区幸町3-3-14 GN98','難波站取行李，搭車到桜川站','約 30 分','難波→桜川 1–2 站，請用導航確認',{buf:'預留 30 分：行李箱大、電梯排隊；住宿是無接觸入住，先看好入住說明',story:'置物櫃約到 00:10，但別拖太晚，隔天還要早起。'})],
+ J('spot','13:50','HOKA 大阪高島屋店','34.6646089,135.5012633','難波高島屋內，離寄放行李的難波站很近','約 30 分','南海難波站步行幾分鐘；店家營業時間請先查',{buf:'預留 10 分：試穿排隊；百貨公司通常 20:00 前打烊',map:'https://maps.app.goo.gl/Gtn5vzCVXv596RHF6'}),
+ J('spot','14:25','Alpen Outdoors 難波 Parks 店','34.6614427,135.501477','戶外用品店，在 Namba Parks','約 40 分','高島屋步行到 Namba Parks 約 10 分',{buf:'預留 10 分：逛 Namba Parks 容易迷路；店家營業時間請先查',map:'https://maps.app.goo.gl/GAKkKdzLD7emXaWV6'}),
+ J('spot','15:20','丸美衣料 太子店','丸美衣料 太子店','18:00 打烊，建議 17:00 前結帳','約 60 分','位於西成區太子一帶，與通天閣同區，從難波搭車約 15–20 分',{buf:'預留 20 分：路線不熟、找店面；先看營業時間',see:['冬季保暖衣物區','特價區'],gift:['發熱衣、外套（依現場貨）']}),
+ J('spot','16:35','通天閣','通天閣','大阪地標，日落約 16:50，剛好看日落到夜景','約 45 分','地鐵「動物園前」站步行約 5–10 分',{buf:'預留 15 分：買票排隊',story:'新世界的象徵，展望台可摸比利肯（Billiken）腳底祈福。',see:['通天閣展望台＋摸比利肯'],gift:['比利肯小物'],ticket:'展望台約 ¥1,200–1,500（以官網為準）'}),
+ J('spot','17:20','新世界本通商店街','新世界本通商店街','串炸、小吃、霓虹街景','約 30 分','通天閣旁，步行即達',{buf:'預留 15 分：串炸店可能排隊',eat:['串炸（だるま、八重勝等老店）'],menu:['牛肉串','蓮藕串','串炸醬汁不可二次沾'],ticket:'邊走邊吃約 ¥1,000–2,000'}),
+ J('spot','17:55','阿倍野展望台（HARUKAS 300）','あべのハルカス 展望台 ハルカス300','天黑後的夜景','約 60 分','動物園前→天王寺站（御堂筋線約 5 分），步行約 3 分',{buf:'預留 20 分：買票、電梯排隊',story:'名稱我依「阿倍野展望台」判斷為 HARUKAS 300，若指別處請告訴我。',ticket:'約 ¥2,000（以官網為準）'}),
+ J('spot','19:15','HOKA 大阪心齋橋店','34.6754425,135.5018327','心齋橋的 HOKA 專門店','約 30 分','阿倍野→天王寺搭御堂筋線到心齋橋約 12 分',{buf:'預留 10 分；店家多約 20:00–21:00 打烊，先查營業時間',map:'https://maps.app.goo.gl/sY5798UHckvyAJot6'}),
+ J('spot','19:50','Sports Lab by Atmos 心齋橋','34.6705547,135.5012388','運動鞋專賣店','約 30 分','HOKA 心齋橋店步行約 5–10 分',{buf:'預留 10 分；先查營業時間',map:'https://maps.app.goo.gl/EZrpTvtJ1aCH9Dzq7'}),
+ J('spot','20:25','道頓堀商店街（晚餐）','道頓堀','晚餐、夜景，約 21:25 結束','約 60 分','心齋橋筋商店街往南步行約 10 分',{buf:'預留 20 分：晚餐排隊；多數店 21:00 前後打烊',see:['道頓堀固力果看板','道頓堀川夜景'],eat:['章魚燒','大阪燒','拉麵'],ticket:'免費'}),
+ J('transit','21:30','取回行李、回 GN98 住宿','大阪府大阪市浪速区幸町3-3-14 GN98','難波站取行李，搭車到桜川站','約 30 分','難波→桜川 1–2 站，請用導航確認',{buf:'預留 30 分：行李箱大、電梯排隊；住宿是無接觸入住，先看好入住說明',story:'置物櫃約到 00:10，但別拖太晚，隔天還要出門。'})],
 1:[J('transit','08:30','出發前往宇治','宇治駅','搭車約 1.5 小時','約 90 分','桜川→難波或大阪→京都→JR 奈良線到宇治，請用導航確認',{buf:'預留 30 分：轉乘、買票；早上通勤人潮多'}),
  J('food','10:00','中村藤吉本店','中村藤吉本店','抹茶甜點與午餐，先抽號碼牌','約 75 分','JR 宇治站步行約 5 分',{buf:'預留 30–60 分：先抽號碼牌，再去逛表參道等叫號',eat:['抹茶パフェ','茶蕎麥麵'],menu:['生茶ゼリー'],gift:['宇治抹茶粉','抹茶點心'],ticket:'約 ¥1,300–1,800'}),
  J('spot','11:30','平等院表參道','平等院表参道','抹茶店與小吃街','約 30 分','與中村藤吉相連',{buf:'預留 15 分',eat:['抹茶霜淇淋','茶だんご'],gift:['宇治茶葉','抹茶巧克力']}),
@@ -202,7 +209,11 @@ const ITIN0=()=>{_i=0;return {
  J('spot','13:25','宇治神社','宇治神社','就在宇治上神社旁，時間不夠先跳過','約 10 分','與宇治上神社相鄰',{buf:'時間緊就跳過；不要影響 14:30 的博物館',ticket:'免費'}),
  J('transit','13:35','前往任天堂博物館','任天堂ミュージアム','14:30 入館，請 14:15 前到門口','約 35 分','宇治→小倉 JR 奈良線約 8 分，小倉站北口步行約 8 分',{buf:'預留 15 分：怕趕不上就提早 10 分鐘出發',story:'最晚 13:35 離開宇治神社一帶。'}),
  J('spot','14:30','任天堂博物館','任天堂ミュージアム','預約 14:30 場次','約 2–2.5 小時','小倉站北口步行約 8 分',{buf:'提早 15 分到門口；入館前把大型行李、外套整理好',story:'由舊宇治小倉工廠改建，展示歷代主機並有互動體驗。',ticket:'成人 ¥3,300，需預約，週二休館'}),
- J('transit','17:15','回大阪','難波駅','約 1.5 小時，預計 18:45 到大阪','約 80 分','小倉→京都→大阪，請用導航確認',{buf:'預留 20 分：館內商店排隊、轉乘',story:'晚餐在大阪市區解決。'})],
+ J('transit','17:15','前往伏見購物（從小倉）','伏見','從小倉往京都方向，先到最南邊的 Workman','約 30 分','小倉站搭近鐵或 JR 往北，請用導航確認',{buf:'預留 15 分：博物館商店排隊、轉乘；三間店的營業時間請先查',story:'我依地圖位置從南排到北：Workman → Shima Corporation 京都伏見店 → Tool Company Straight 京都，最後從京都站搭車回大阪。'}),
+ J('spot','17:50','Workman Kyoto Fushimi Yokooji','34.9265932,135.7397328','工作服飾專賣店，你存的地圖點','約 30 分','小倉搭近鐵或 JR 往北，請用導航確認',{buf:'預留 10 分：店家約 19:00–20:00 打烊，先查營業時間',map:'https://maps.app.goo.gl/sxWMcKjTUaaCPNWM8'}),
+ J('spot','18:30','Shima Corporation 京都伏見店','34.9614553,135.7620464','你存的地圖點，賣什麼我沒有確認','約 30 分','Workman 往北搭車約 10–15 分，請用導航確認',{buf:'預留 10 分；先查營業時間',map:'https://maps.app.goo.gl/SJjTN28PzwSijkyJA'}),
+ J('spot','19:10','Tool Company Straight - Kyoto','34.9657689,135.7468412','工具店，你存的地圖點','約 30 分','Shima 往西北搭車約 10–15 分，請用導航確認',{buf:'預留 10 分：接近打烊，先查營業時間',map:'https://maps.app.goo.gl/Mtm32HGtbVwVccrdA'}),
+ J('transit','19:45','回大阪（伏見／京都）','大阪駅','從京都站搭車回大阪，預計 21:00 前到','約 70 分','京都站搭 JR 或阪急回大阪，請用導航確認',{buf:'預留 20 分：轉乘；晚餐在大阪解決',story:'今天結束得比較晚，12/18 07:00 就要出發，記得早點睡。'})],
 2:[J('transit','07:00','出發去勝尾寺（先刷大阪周遊卡）','箕面萱野駅','07:00 從飯店出發；進地鐵站時先刷周遊卡','約 2 小時（含轉乘）','桜川→難波→御堂筋線到江坂（周遊卡可用）→北大阪急行到箕面萱野（周遊卡不能用，改用 IC 卡）→阪急巴士（IC 卡）；巴士班次少，請先查時刻表',{buf:'預留 30 分：等巴士、轉乘；巴士班次少，先查時刻表',story:'周遊卡只涵蓋大阪市區的地鐵、市巴士和指定私鐵，北大阪急行和勝尾寺的巴士不在範圍，請另外準備 ICOCA。周遊卡也不能搭 JR。',ticket:'周遊卡 1 日券約 ¥3,500（以官網為準）'}),
  J('spot','08:50','勝尾寺','勝尾寺','勝運達摩寺，08:00 開放','約 75 分','阪急巴士班次少，回程班次要先確認',{buf:'預留 15 分：等回程巴士',story:'滿山勝運達摩，許願成真後再奉納回來。',see:['滿山勝運達摩','弁天池與淨化之橋'],gift:['勝運達摩','御守','御朱印（約 ¥300）'],ticket:'拜觀 ¥500；約 08:00–17:00'}),
  J('spot','10:15','箕面大瀑布（選擇性・建議跳過）','箕面大滝','單程步行約 45 分，來回要 2.5–3 小時','來回約 2.5–3 小時','從勝尾寺搭巴士到箕面，再步行到瀑布；這個路線請先用導航確認',{buf:'如果要去：會吃掉午餐、HEP FIVE 和天空美術館的時間，而且梅田藍天大廈 15:00 前免費入場的限制很緊，建議放到別天',story:'下面的時間表是「不去瀑布」的版本。若去瀑布，10:15–13:15 在箕面，之後直接去梅田藍天大廈，14:15 前要到。'}),
@@ -236,8 +247,8 @@ const ITIN0=()=>{_i=0;return {
  J('food','12:30','551蓬萊 豚饅 午餐（選擇性）','551蓬萊 難波','現場吃完，不要帶走','約 45 分','難波站周邊分店',{buf:'預留 15 分：排隊',story:'依台灣檢疫規定，日本豬肉製品通常不可攜帶入境，請現場吃完。',eat:['豚饅'],menu:['豚まん','焼売'],ticket:'約 ¥500–1,000'}),
  J('transit','13:15','取行李 → 前往關西機場（BR129 18:10）','南海 難波駅','建議 14:45 前到機場，先辦退稅再託運','車程約 40 分','約 14:00 搭南海 Rapi:t（約 40 分）；到機場先到退稅機，再去長榮櫃檯',{buf:'預留 20 分：取行李、買 Rapi:t 票、候車',story:'BR129 18:10 起飛。退稅海關確認要在託運前完成，詳細時間表在行李頁的「航班」。'}),
  J('transit','14:45','抵達關西機場：先退稅，再託運','關西国際空港駅','退稅海關確認 → 長榮櫃檯託運 → 出境','約 2 小時 45 分（到登機）','機台在第 1 航廈 4 樓、第 2 航廈 1 樓',{buf:'預留 40 分給退稅確認；商品多或遇紅燈查驗要更久',story:'完整時間表在行李頁「航班」。'})]}};
-const EM={'搭南海電鐵到難波':'🚃','難波站寄放行李':'🧳','午餐：お好み鉄板酒場 どら十（Dorajyu）':'🥞','新世界本通商店街':'🏮','難波・心齋橋商圈・道頓堀商店街':'🛍️','取回行李、回 GN98 住宿':'🏨','出發前往宇治':'🚃','中村藤吉本店':'🍵','平等院表參道':'🍡','宇治上神社':'⛩️','宇治神社':'⛩️','前往任天堂博物館':'🚃','回大阪':'🚃','箕面大瀑布（選擇性・建議跳過）':'💦','海洋堂手辦博物館 Miraiza（周遊卡免費・二選一）':'🎎','大阪城御座船（周遊卡免費・二選一）':'🚤','大阪城豐國神社（選擇性）':'⛩️','回難波，先去換船票':'🎫','WONDER CRUISE（周遊卡免費・需先預約）':'🚤','前往燒肉力丸':'🚶','嵐山・渡月橋（含午餐）':'🌉','嵐山・和服森林':'👘','嵐山・野宮神社':'⛩️','嵐山・竹林小徑':'🎋','伏見稻荷神社':'⛩️','回程返回大阪':'🚌','退房、帶行李到難波站':'🧳','難波周邊最後採買（選擇性）':'🛍️','551蓬萊 豚饅 午餐（選擇性）':'🥟','抵達關西機場：先退稅，再託運':'🧾','關西機場（抵達）':'✈️','飯店放行李':'🏨','丸美衣料 太子店':'👗','通天閣・新世界':'🗼','阿倍野展望台（HARUKAS 300）':'🌇','心齋橋筋商店街':'🛍️','道頓堀':'🦀','錦市場':'🍢','宇治老街（抹茶午餐）':'🍵','平等院':'⛩️','任天堂博物館':'🍄','京都寶可夢中心':'⚡','勝尾寺':'🎎','天保山市場 午餐':'🍤','天保山海遊館':'🐋','梅田':'🌃','KKday 一日遊 集合':'🚌','二條城':'🏰','出發去勝尾寺（先刷大阪周遊卡）':'🚇','返回梅田（勝尾寺 → 梅田）':'🚇','梅田午餐（新梅田食道街）':'🍢','HEP FIVE 摩天輪（周遊卡免費・選擇性）':'🎡','梅田藍天大廈 空中庭園展望台（周遊卡 15:00 前免費）':'🌇','絹谷幸二 天空美術館（周遊卡免費・選擇性）':'🖼️','前往大阪城':'🚇','大阪城天守閣（周遊卡免費）':'🏯','回難波，先去換道頓堀水上觀光船票':'🎫','道頓堀水上觀光船（周遊卡免費）':'⛴️','燒肉力丸 道頓堀店（已預約）':'🥩','嵐山（渡月橋・竹林小徑・和服森林・野宮神社）':'🎋','KKday 集合：日本橋（近鐵日本橋 2 號出口）':'🚌','嵐山':'🎋','金閣寺':'🏯','返回大阪':'🚌','難波八阪神社':'🦁','老爺爺蛋糕 難波本店':'🧀','退房、寄放行李':'🧳','難波周邊最後採買':'🛍️','551蓬萊 豚饅 午餐':'🥟','取行李 → 前往關西機場（BR129 18:10）':'✈️'};
-const VER='v36';
+const EM={'機場接送來接（桃園機場）':'🚗','抵達桃園機場、託運（BR178）':'🧳','BR178 起飛（桃園 → 關西）':'✈️','HOKA 大阪高島屋店':'👟','Alpen Outdoors 難波 Parks 店':'🥾','HOKA 大阪心齋橋店':'👟','Sports Lab by Atmos 心齋橋':'👟','道頓堀商店街（晚餐）':'🍜','Workman Kyoto Fushimi Yokooji':'🧥','Shima Corporation 京都伏見店':'🛍️','Tool Company Straight - Kyoto':'🔧','前往伏見購物（從小倉）':'🚃','回大阪（伏見／京都）':'🚃','搭南海電鐵到難波':'🚃','難波站寄放行李':'🧳','午餐：お好み鉄板酒場 どら十（Dorajyu）':'🥞','新世界本通商店街':'🏮','難波・心齋橋商圈・道頓堀商店街':'🛍️','取回行李、回 GN98 住宿':'🏨','出發前往宇治':'🚃','中村藤吉本店':'🍵','平等院表參道':'🍡','宇治上神社':'⛩️','宇治神社':'⛩️','前往任天堂博物館':'🚃','回大阪':'🚃','箕面大瀑布（選擇性・建議跳過）':'💦','海洋堂手辦博物館 Miraiza（周遊卡免費・二選一）':'🎎','大阪城御座船（周遊卡免費・二選一）':'🚤','大阪城豐國神社（選擇性）':'⛩️','回難波，先去換船票':'🎫','WONDER CRUISE（周遊卡免費・需先預約）':'🚤','前往燒肉力丸':'🚶','嵐山・渡月橋（含午餐）':'🌉','嵐山・和服森林':'👘','嵐山・野宮神社':'⛩️','嵐山・竹林小徑':'🎋','伏見稻荷神社':'⛩️','回程返回大阪':'🚌','退房、帶行李到難波站':'🧳','難波周邊最後採買（選擇性）':'🛍️','551蓬萊 豚饅 午餐（選擇性）':'🥟','抵達關西機場：先退稅，再託運':'🧾','關西機場（抵達）':'✈️','飯店放行李':'🏨','丸美衣料 太子店':'👗','通天閣・新世界':'🗼','阿倍野展望台（HARUKAS 300）':'🌇','心齋橋筋商店街':'🛍️','道頓堀':'🦀','錦市場':'🍢','宇治老街（抹茶午餐）':'🍵','平等院':'⛩️','任天堂博物館':'🍄','京都寶可夢中心':'⚡','勝尾寺':'🎎','天保山市場 午餐':'🍤','天保山海遊館':'🐋','梅田':'🌃','KKday 一日遊 集合':'🚌','二條城':'🏰','出發去勝尾寺（先刷大阪周遊卡）':'🚇','返回梅田（勝尾寺 → 梅田）':'🚇','梅田午餐（新梅田食道街）':'🍢','HEP FIVE 摩天輪（周遊卡免費・選擇性）':'🎡','梅田藍天大廈 空中庭園展望台（周遊卡 15:00 前免費）':'🌇','絹谷幸二 天空美術館（周遊卡免費・選擇性）':'🖼️','前往大阪城':'🚇','大阪城天守閣（周遊卡免費）':'🏯','回難波，先去換道頓堀水上觀光船票':'🎫','道頓堀水上觀光船（周遊卡免費）':'⛴️','燒肉力丸 道頓堀店（已預約）':'🥩','嵐山（渡月橋・竹林小徑・和服森林・野宮神社）':'🎋','KKday 集合：日本橋（近鐵日本橋 2 號出口）':'🚌','嵐山':'🎋','金閣寺':'🏯','返回大阪':'🚌','難波八阪神社':'🦁','老爺爺蛋糕 難波本店':'🧀','退房、寄放行李':'🧳','難波周邊最後採買':'🛍️','551蓬萊 豚饅 午餐':'🥟','取行李 → 前往關西機場（BR129 18:10）':'✈️'};
+const VER='v37';
 const gq=(q,l)=>`https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=qdr:y${l?'&lr='+l:''}`;
 const FE=[['章魚','🐙'],['大阪燒','🥞'],['蟹','🦀'],['螃蟹','🦀'],['起司','🧀'],['串炸','🍢'],['玉子','🍳'],['甜甜圈','🍩'],['抹茶','🍵'],['湯豆腐','🍲'],['豚饅','🥟'],['肉包','🥟'],['可樂餅','🍘'],['霜淇淋','🍦'],['拉麵','🍜'],['食堂','🏮'],['蛋糕','🍰']];
 const foodEm=x=>{const t=(x.name||'')+(x.dish||'');const m=FE.find(e=>t.includes(e[0]));return m?m[1]:'🍽️'};
@@ -517,7 +528,7 @@ function hcalc(x){const ex=x.pr/hk(x),q=x.q>0?x.q:1,rate=x.c==='TWD'?1:(x.r||RAT
 function histGroups(){const m={};S.hist.forEach(x=>{const k=x.n.trim().toLowerCase();(m[k]=m[k]||[]).push(x)});
  return Object.values(m).map(a=>{a.sort((p,q)=>q.d.localeCompare(p.d));const min=a.reduce((b,x)=>hcalc(x).unit<hcalc(b).unit?x:b,a[0]);return{a,min,name:a[0].n}}).sort((p,q)=>q.a[0].d.localeCompare(p.a[0].d))}
 const SEED=()=>({
-items:ITIN0(),iv:7,
+items:ITIN0(),iv:8,
 pack:[...PREP0(),...PACK0()],v:3,
 stores:['Cezanne','Canmake','3Coins','藥妝店','伴手禮'],
 shop:[['藥妝店','EVE 止痛藥'],['藥妝店','合利他命'],['伴手禮','Pablo 起司塔'],['伴手禮','京都抹茶']].map((a,i)=>({id:'s'+i,store:a[0],text:a[1],jp:'',tw:'',done:false,c:0})),
@@ -546,7 +557,7 @@ function norm(s){s=s||SEED();s.items=s.items||{};for(let i=0;i<5;i++)s.items[i]=
   s.fl=1}
  s.flights=arr(s.flights);
  if(!(s.pk>=1)){const M4=s.members.filter(m=>!isP(m));[['a201','購買大阪周遊卡 1 日券（12/18 使用，電子票）'],['a202','12/18：道頓堀水上觀光船傍晚先換票；或先預約 WONDER CRUISE']].forEach(([id,t])=>{if(!s.pack.some(x=>x.id===id))s.pack.splice(1,0,{id,g:'行前準備',text:t,done:false,c:0,mode:'each',ppl:M4.map(n=>({n,done:false}))})});s.pk=1}
- s.sm=arr(s.sm);s.smc=(s.smc&&typeof s.smc==='object')?s.smc:{};s.gl=(s.gl&&typeof s.gl==='object')?{A:'A組',B:'B組',...s.gl}:{A:'A組',B:'B組'};
+ s.sm=arr(s.sm);s.smc=(s.smc&&typeof s.smc==='object')?s.smc:{};s.dp=(s.dp&&typeof s.dp==='object')?s.dp:{};s.gl=(s.gl&&typeof s.gl==='object')?{A:'A組',B:'B組',...s.gl}:{A:'A組',B:'B組'};
  if(!(s.fv>=1)){s.food=arr(s.food);if(!s.food.length)s.food=FOOD0();s.coll=arr(s.coll);if(!s.coll.length)s.coll=COLL0();s.fv=1}
  if(!(s.fv>=2)){const m=Object.fromEntries(FOOD0().map(x=>[x.name,x.intro]));s.food=s.food.map(x=>({...x,intro:x.intro||m[x.name]||''}));s.fv=2}
  if(!(s.fv>=5)){s.food=arr(s.food);const have=new Set(s.food.map(x=>x.name));FOODNEW.forEach((a,i)=>{if(!have.has(a[1]))s.food.push({id:'f'+(100+i),area:a[0],name:a[1],dish:a[2],price:a[3],intro:a[4],done:false})});s.food.forEach(x=>{if(x.name==='燒肉力丸 道頓堀店')x.intro='你們 12/18 20:30 已預約的燒肉店。晚餐前先去搭 WONDER CRUISE，記得提早 10 分鐘到。'});s.fv=5}
@@ -564,6 +575,7 @@ function norm(s){s=s||SEED();s.items=s.items||{};for(let i=0;i<5;i++)s.items[i]=
  if(!(s.iv>=5)){const N3=ITIN0()[3].map((x,i)=>({...x,id:'m4_'+i}));s.items[3]=[...N3,...(s.items[3]||[]).filter(x=>!/^j\d+$/.test(x.id)&&!/^m4_/.test(x.id))].sort((a,b)=>a.time.localeCompare(b.time));s.iv=5}
  if(!(s.iv>=6)){const N2=ITIN0()[2].map((x,i)=>({...x,id:'m3_'+i}));s.items[2]=[...N2,...(s.items[2]||[]).filter(x=>!/^j\d+$/.test(x.id)&&!/^m3_/.test(x.id))].sort((a,b)=>a.time.localeCompare(b.time));s.iv=6}
  if(!(s.iv>=7)){const N=ITIN0();for(let d=0;d<5;d++){s.items[d]=[...N[d].map((x,i)=>({...x,id:'n'+d+'_'+i})),...(s.items[d]||[]).filter(x=>!/^(j\d+|m\d+_\d+|n\d+_\d+)$/.test(x.id))].sort((a,b)=>a.time.localeCompare(b.time))}s.iv=7}
+ if(!(s.iv>=8)){const N=ITIN0();for(let d=0;d<5;d++){s.items[d]=[...N[d].map((x,i)=>({...x,id:'n'+d+'_'+i})),...(s.items[d]||[]).filter(x=>!/^(j\d+|m\d+_\d+|n\d+_\d+)$/.test(x.id))].sort((a,b)=>a.time.localeCompare(b.time))}s.iv=8}
  if(!(s.v>=2)){s.pack=s.pack.filter(x=>!/^p[0-5]$/.test(x.id));const hv=new Set(s.pack.map(x=>x.text));PACK0().forEach(x=>{if(!hv.has(x.text))s.pack.push(x)});
   const hp=new Set(s.prep.map(x=>x.text));PREP0().forEach(x=>{if(!hp.has(x.text))s.prep.push(x)});s.v=2}
  if(s.v<3){const ids=new Set(s.pack.map(x=>x.id));s.pack=[...s.prep.map(x=>({...x,g:'行前準備'})).filter(x=>!ids.has(x.id)),...s.pack];s.prep=[];s.v=3}
@@ -584,7 +596,7 @@ function save(){
  R()}
 function apply(v){S=norm(v);shadow=flat(clean(S));ready=true;lastSync=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
  lsSave();
- if(!(v.v>=3&&v.iv>=7&&v.fl>=1&&v.fv>=5&&v.hv>=2&&v.sv>=1&&v.pv>=1&&v.pk>=1))ref.set(clean(S));
+ if(!(v.v>=3&&v.iv>=8&&v.fl>=1&&v.fv>=5&&v.hv>=2&&v.sv>=1&&v.pv>=1&&v.pk>=1))ref.set(clean(S));
  if(!(document.activeElement&&document.activeElement.tagName==='INPUT'))R(true)}
 function boot(){
  const local=localStorage.getItem(LKEY+room);S=norm(local?JSON.parse(local):null);{const w=localStorage.getItem('who');if(w&&S.members.includes(w))packWho=w}
@@ -631,6 +643,9 @@ function hero(){const n=Math.ceil((new Date('2026-12-16T00:00:00+09:00')-Date.no
  <li>💴 <b>現金與交通卡</b>：小店、神社常只收現金；IC 卡（ICOCA / Suica）搭車購物都方便</li>
  <li>🚇 <b>搭車</b>：用卡片上的「導航」看月台與轉乘，尖峰時段避開大行李</li></ul>
  <button class="btn p" data-a="tab" data-v="pack">完整行李清單 →</button></details></div>`}
+const DPD=[['01:30','02:20','接送 02:20 來接；護照、行李、eSIM 前一晚先備好'],['07:15','08:30','前一晚回得晚，起床後別拖；早餐在出門前或車站解決'],['05:45','07:00','今天最早，前一晚 22:30 前睡；ICOCA 和周遊卡先備好'],['06:15','07:15','07:45 日本橋集合，07:15 出門；早餐在便利商店買'],['08:00','09:30','10:00 前退房；行李整理好再出門']];
+function dpCard(){const dp=(S.dp&&S.dp['d'+day])||{wake:DPD[day][0],out:DPD[day][1],note:DPD[day][2]};
+ return `<div class="wx" style="margin-bottom:8px"><button class="btn" data-a="editdp" style="float:right" aria-label="修改">✏️</button>⏰ 建議 <b>${esc(dp.wake)}</b> 起床・<b>${esc(dp.out)}</b> 出門<div class="sub">${esc(dp.note)}</div></div>`}
 function dayFood(){const pre='D'+(day+1)+' ',L=S.food.map((x,i)=>({x,i})).filter(o=>(o.x.area||'').startsWith(pre)),dn=L.filter(o=>o.x.done).length;
  const rows=L.map(({x,i})=>`<div class="it ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} data-a="chk" data-k="food" data-v="${i}">
   <div class="ph" data-a="openf" data-v="${i}" style="${x.img?'':'background:linear-gradient(135deg,var(--spot),var(--y));font-size:28px'}">${x.img?`<img class="cv" src="${x.img}" alt="">`:foodEm(x)}</div>
@@ -641,7 +656,7 @@ function tripView(){
  const d=DAYS[day];
  let h=hero()+`<div class="days">${DAYS.map((x,i)=>`<button class="chip ${i===day?'on':''}" data-a="day" data-v="${i}"><b>第${i+1}天</b>${x[0]} ${x[1]}・${x[2]}</button>`).join('')}</div>
  ${(S.items[day].some(x=>x.grp)||showGrp)?`<div class="days" style="padding:0 4px 8px 0"><button class="chip ${!tripGrp?'on':''}" data-a="tgrp" data-v=""><b>全部</b>大家</button>${['A','B'].map(k=>`<button class="chip" style="background:${GC[k]};color:#3b2d24;${tripGrp===k?'outline:2px solid var(--ink)':''}" data-a="tgrp" data-v="${k}"><b>${esc(S.gl[k])}</b>${S.items[day].filter(x=>x.grp===k).length} 項</button>`).join('')}<button class="chip" data-a="gname"><b>✏️</b>改組名</button></div>`:''}
- <div class="wx" id="wx">天氣載入中…</div>`;
+ ${dpCard()}<div class="wx" id="wx">天氣載入中…</div>`;
  const list=S.items[day];
  h+=list.length?list.map((x,i)=>{if(tripGrp&&x.grp&&x.grp!==tripGrp)return'';const t=TYPE[x.type];return `<div class="tl"><div class="tt">${esc(x.time)}</div><div class="ln"><i></i></div><div class="card t-${x.type}" data-a="open" data-v="${i}" style="${x.grp?'border-left:5px solid '+GC[x.grp]:''}">
   <div class="ic">${x.img?`<img class="cv" src="${x.img}" alt="">`:(x.em||EM[x.name]||t[0])}</div><div class="bd"><div class="tm">${t[1]}${x.grp?` <span class="pr" style="background:${GC[x.grp]};color:#3b2d24;margin:0">${esc(S.gl[x.grp])}</span>`:''}</div><div class="nm">${esc(x.name)}</div>
@@ -657,7 +672,7 @@ function guide(i){
  <div class="tm sub">${TYPE[x.type][0]} ${TYPE[x.type][1]}・${esc(x.time)}</div><h2>${esc(x.name)}</h2>
  <div class="btns"><a class="btn p" href="${navURL(x)}" target="_blank" rel="noopener">🧭 大眾運輸導航</a><button class="btn" data-a="close">關閉</button></div>
  <div class="sec">📖 景點故事 / 攻略</div><div class="story">${esc(g.story||'這是你自訂的行程，點下方連結查看最新故事、票價與攻略。')}</div>
- ${x.tr?`<div class="sub" style="margin-top:6px">🚃 ${esc(x.tr)}</div>`:''}${g.buf?`<div class="sub" style="margin-top:4px">⏳ ${esc(g.buf)}</div>`:''}<div class="sec">✨ 導遊重點</div>
+ ${x.tr?`<div class="sub" style="margin-top:6px">🚃 ${esc(x.tr)}</div>`:''}${g.buf?`<div class="sub" style="margin-top:4px">⏳ ${esc(g.buf)}</div>`:''}${g.map?`<a class="lk" target="_blank" rel="noopener" href="${esc(g.map)}">📍 你存的 Google 地圖</a>`:''}<div class="sec">✨ 導遊重點</div>
  ${tags('tg-see','必逛',g.see)}${tags('tg-eat','必吃',g.eat)}${tags('tg-menu','必點',g.menu)}${tags('tg-gift','必買',g.gift)}
  ${g.ticket?`<span class="tag tg-tick">🎫 ${esc(g.ticket)}</span>`:''}${g.stay?`<span class="tag tg-stay">⏱ 建議停留 ${esc(g.stay)}</span>`:''}
  <div class="sub">※ 價格為參考，出發前請以官網為準</div>
@@ -906,6 +921,8 @@ function collView(){
  return h}
 
 /* ============ 天氣（Open-Meteo，免金鑰） ============ */
+const TENKI={'2026-12-16':['晴のち曇',14,6,40],'2026-12-17':['雨のち曇',14,8,80],'2026-12-18':['曇のち雨',16,10,60],'2026-12-19':['曇のち雨',14,9,70],'2026-12-20':['雨時々曇',13,8,80]},TENKI_AT='12/10';
+function tenkiLine(i){const t=TENKI[DAYS[i][5]];if(!t)return'';return `<br>📡 tenki.jp（大阪市，${TENKI_AT} 抓取）${esc(t[0])}　${t[2]}–${t[1]}°C・降雨 ${t[3]}%<br><span class="sub">最新預報：<a href="https://tenki.jp/forecast/6/30/6200/27100/" target="_blank" rel="noopener">大阪市</a>・<a href="https://tenki.jp/forecast/6/29/6110/26100/" target="_blank" rel="noopener">京都市</a>（點開看即時資料）</span>`}
 async function weather(i){
  const [dt,,city,la,lo,iso]=DAYS[i],el=$('#wx');if(!el)return;
  const base=`latitude=${la}&longitude=${lo}&timezone=Asia%2FTokyo`;
@@ -918,7 +935,7 @@ async function weather(i){
  catch(e){try{const p=`${+iso.slice(0,4)-1}${iso.slice(4)}`;
   const d=(await (await fetch(`https://archive-api.open-meteo.com/v1/archive?${base}&daily=weather_code,temperature_2m_max,temperature_2m_min&start_date=${p}&end_date=${p}`)).json()).daily;
   fc=`${dt} 還太早，先看去年同日 ${WX[d.weather_code[0]]||''} ${Math.round(d.temperature_2m_min[0])}–${Math.round(d.temperature_2m_max[0])}°C（出發前 16 天會自動變成預報）`}catch(e2){fc='預報暫時無法取得'}}
- if($('#wx'))$('#wx').innerHTML=`${now}<br>${fc}`;
+ if($('#wx'))$('#wx').innerHTML=`${now}<br>${fc}${tenkiLine(i)}`;
 }
 
 /* ============ 事件 ============ */
@@ -1012,6 +1029,8 @@ function onClick(e){
   <label>區域</label><select id="fd-a">${ars.map(z=>`<option>${esc(z)}</option>`).join('')}<option value="__new">${pre}其他</option></select><div class="btns"><button class="btn p" data-a="savefday">加入</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
  else if(a==='savefday'){const n=$('#fd-n').value.trim();if(!n){toast('請先輸入店名');return}let ar=$('#fd-a').value;if(ar==='__new')ar='D'+(day+1)+' 其他';
   S.food.push({id:Date.now()+'',area:ar,name:n,dish:$('#fd-d').value.trim(),price:$('#fd-p').value.trim(),intro:$('#fd-i').value.trim(),done:false});$('#sheet').classList.remove('show');save()}
+ else if(a==='editdp'){const dp=(S.dp&&S.dp['d'+day])||{wake:DPD[day][0],out:DPD[day][1],note:DPD[day][2]};$('#sheet').innerHTML=`<div class="pane"><h2>第 ${day+1} 天：起床與出門</h2><label>建議起床</label><input id="dp-w" type="time" value="${esc(dp.wake)}"><label>建議出門</label><input id="dp-o" type="time" value="${esc(dp.out)}"><label>提醒</label><input id="dp-n" value="${esc(dp.note)}"><div class="btns"><button class="btn p" data-a="savedp">儲存</button><button class="btn" data-a="close">取消</button></div></div>`;showSheet()}
+ else if(a==='savedp'){S.dp['d'+day]={wake:$('#dp-w').value||DPD[day][0],out:$('#dp-o').value||DPD[day][1],note:$('#dp-n').value.trim()};$('#sheet').classList.remove('show');save()}
  else if(a==='tgrp'){tripGrp=v;R()}
  else if(a==='gname'){const a1=prompt('A 組名稱（例：俊甫＆雅逢）',S.gl.A);if(a1===null)return;const b1=prompt('B 組名稱（例：柏成＆雅靜）',S.gl.B);if(b1===null)return;S.gl={A:a1.trim()||'A組',B:b1.trim()||'B組'};save()}
  else if(a==='editt'){const x=S.items[day][+v];$('#sheet').innerHTML=`<div class="pane"><h2>編輯行程</h2><label>時間</label><input id="et-time" type="time" value="${esc(x.time)}">
