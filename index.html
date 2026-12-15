@@ -248,7 +248,7 @@ const ITIN0=()=>{_i=0;return {
  J('transit','13:15','取行李 → 前往關西機場（BR129 18:10）','南海 難波駅','建議 14:45 前到機場，先辦退稅再託運','車程約 40 分','約 14:00 搭南海 Rapi:t（約 40 分）；到機場先到退稅機，再去長榮櫃檯',{buf:'預留 20 分：取行李、買 Rapi:t 票、候車',story:'BR129 18:10 起飛。退稅海關確認要在託運前完成，詳細時間表在行李頁的「航班」。'}),
  J('transit','14:45','抵達關西機場：先退稅，再託運','關西国際空港駅','退稅海關確認 → 長榮櫃檯託運 → 出境','約 2 小時 45 分（到登機）','機台在第 1 航廈 4 樓、第 2 航廈 1 樓',{buf:'預留 40 分給退稅確認；商品多或遇紅燈查驗要更久',story:'完整時間表在行李頁「航班」。'})]}};
 const EM={'機場接送來接（桃園機場）':'🚗','抵達桃園機場、託運（BR178）':'🧳','BR178 起飛（桃園 → 關西）':'✈️','HOKA 大阪高島屋店':'👟','Alpen Outdoors 難波 Parks 店':'🥾','HOKA 大阪心齋橋店':'👟','Sports Lab by Atmos 心齋橋':'👟','道頓堀商店街（晚餐）':'🍜','Workman Kyoto Fushimi Yokooji':'🧥','Shima Corporation 京都伏見店':'🛍️','Tool Company Straight - Kyoto':'🔧','前往伏見購物（從小倉）':'🚃','回大阪（伏見／京都）':'🚃','搭南海電鐵到難波':'🚃','難波站寄放行李':'🧳','午餐：お好み鉄板酒場 どら十（Dorajyu）':'🥞','新世界本通商店街':'🏮','難波・心齋橋商圈・道頓堀商店街':'🛍️','取回行李、回 GN98 住宿':'🏨','出發前往宇治':'🚃','中村藤吉本店':'🍵','平等院表參道':'🍡','宇治上神社':'⛩️','宇治神社':'⛩️','前往任天堂博物館':'🚃','回大阪':'🚃','箕面大瀑布（選擇性・建議跳過）':'💦','海洋堂手辦博物館 Miraiza（周遊卡免費・二選一）':'🎎','大阪城御座船（周遊卡免費・二選一）':'🚤','大阪城豐國神社（選擇性）':'⛩️','回難波，先去換船票':'🎫','WONDER CRUISE（周遊卡免費・需先預約）':'🚤','前往燒肉力丸':'🚶','嵐山・渡月橋（含午餐）':'🌉','嵐山・和服森林':'👘','嵐山・野宮神社':'⛩️','嵐山・竹林小徑':'🎋','伏見稻荷神社':'⛩️','回程返回大阪':'🚌','退房、帶行李到難波站':'🧳','難波周邊最後採買（選擇性）':'🛍️','551蓬萊 豚饅 午餐（選擇性）':'🥟','抵達關西機場：先退稅，再託運':'🧾','關西機場（抵達）':'✈️','飯店放行李':'🏨','丸美衣料 太子店':'👗','通天閣・新世界':'🗼','阿倍野展望台（HARUKAS 300）':'🌇','心齋橋筋商店街':'🛍️','道頓堀':'🦀','錦市場':'🍢','宇治老街（抹茶午餐）':'🍵','平等院':'⛩️','任天堂博物館':'🍄','京都寶可夢中心':'⚡','勝尾寺':'🎎','天保山市場 午餐':'🍤','天保山海遊館':'🐋','梅田':'🌃','KKday 一日遊 集合':'🚌','二條城':'🏰','出發去勝尾寺（先刷大阪周遊卡）':'🚇','返回梅田（勝尾寺 → 梅田）':'🚇','梅田午餐（新梅田食道街）':'🍢','HEP FIVE 摩天輪（周遊卡免費・選擇性）':'🎡','梅田藍天大廈 空中庭園展望台（周遊卡 15:00 前免費）':'🌇','絹谷幸二 天空美術館（周遊卡免費・選擇性）':'🖼️','前往大阪城':'🚇','大阪城天守閣（周遊卡免費）':'🏯','回難波，先去換道頓堀水上觀光船票':'🎫','道頓堀水上觀光船（周遊卡免費）':'⛴️','燒肉力丸 道頓堀店（已預約）':'🥩','嵐山（渡月橋・竹林小徑・和服森林・野宮神社）':'🎋','KKday 集合：日本橋（近鐵日本橋 2 號出口）':'🚌','嵐山':'🎋','金閣寺':'🏯','返回大阪':'🚌','難波八阪神社':'🦁','老爺爺蛋糕 難波本店':'🧀','退房、寄放行李':'🧳','難波周邊最後採買':'🛍️','551蓬萊 豚饅 午餐':'🥟','取行李 → 前往關西機場（BR129 18:10）':'✈️'};
-const VER='v38';
+const VER='v39';
 const gq=(q,l)=>`https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=qdr:y${l?'&lr='+l:''}`;
 const FE=[['章魚','🐙'],['大阪燒','🥞'],['蟹','🦀'],['螃蟹','🦀'],['起司','🧀'],['串炸','🍢'],['玉子','🍳'],['甜甜圈','🍩'],['抹茶','🍵'],['湯豆腐','🍲'],['豚饅','🥟'],['肉包','🥟'],['可樂餅','🍘'],['霜淇淋','🍦'],['拉麵','🍜'],['食堂','🏮'],['蛋糕','🍰']];
 const foodEm=x=>{const t=(x.name||'')+(x.dish||'');const m=FE.find(e=>t.includes(e[0]));return m?m[1]:'🍽️'};
@@ -921,8 +921,15 @@ function collView(){
  return h}
 
 /* ============ 天氣（Open-Meteo，免金鑰） ============ */
-const TENKI={'2026-12-16':['晴のち曇',14,6,40],'2026-12-17':['雨のち曇',14,8,80],'2026-12-18':['曇のち雨',16,10,60],'2026-12-19':['曇のち雨',14,9,70],'2026-12-20':['雨時々曇',13,8,80]},TENKI_AT='12/10';
-function tenkiLine(i){const t=TENKI[DAYS[i][5]];if(!t)return'';return `<br>📡 tenki.jp（大阪市，${TENKI_AT} 抓取）${esc(t[0])}　${t[2]}–${t[1]}°C・降雨 ${t[3]}%<br><span class="sub">最新預報：<a href="https://tenki.jp/forecast/6/30/6200/27100/" target="_blank" rel="noopener">大阪市</a>・<a href="https://tenki.jp/forecast/6/29/6110/26100/" target="_blank" rel="noopener">京都市</a>（點開看即時資料）</span>`}
+const TENKI={'2026-12-16':['晴のち曇',14,6,40],'2026-12-17':['雨のち曇',14,8,80],'2026-12-18':['曇のち雨',16,10,60],'2026-12-19':['曇のち雨',14,9,70],'2026-12-20':['雨時々曇',13,8,80]},TENKI_AT='12/10',TENKI_ISO='2026-12-10';
+function tenkiLine(i){const t=TENKI[DAYS[i][5]];if(!t)return'';return `<br>📡 tenki.jp 快照（大阪市，${TENKI_AT} 抓取，已過 ${Math.max(0,Math.floor((Date.now()-new Date(TENKI_ISO+'T12:00:00+09:00'))/864e5))} 天，僅供參考）${esc(t[0])}　${t[2]}–${t[1]}°C・降雨 ${t[3]}%<br><span class="sub">最新預報請點：<a href="https://tenki.jp/forecast/6/30/6200/27100/" target="_blank" rel="noopener">大阪市</a>・<a href="https://tenki.jp/forecast/6/29/6110/26100/" target="_blank" rel="noopener">京都市</a>（點開看即時資料）</span>`}
+const JCODE={'100':['晴','☀️'],'101':['晴時々曇','🌤️'],'102':['晴一時雨','🌦️'],'103':['晴時々雨','🌦️'],'110':['晴のち曇','🌤️'],'111':['晴のち曇','🌤️'],'112':['晴のち雨','🌦️'],'113':['晴のち雨','🌦️'],'200':['曇','☁️'],'201':['曇時々晴','⛅'],'202':['曇一時雨','🌦️'],'203':['曇時々雨','🌦️'],'210':['曇のち晴','⛅'],'211':['曇のち晴','⛅'],'212':['曇のち雨','🌧️'],'213':['曇のち雨','🌧️'],'300':['雨','🌧️'],'301':['雨時々晴','🌦️'],'302':['雨時々止む','🌧️'],'303':['雨時々雪','🌨️'],'308':['大雨','⛈️'],'311':['雨のち晴','🌦️'],'313':['雨のち曇','🌧️'],'400':['雪','❄️'],'401':['雪時々晴','🌨️'],'402':['雪時々止む','🌨️']};
+const jcode=c=>{c=String(c||'');return JCODE[c]||[{1:'晴',2:'曇',3:'雨',4:'雪'}[c[0]]||'—',{1:'☀️',2:'☁️',3:'🌧️',4:'❄️'}[c[0]]||'🌡️']};
+const jcache={};
+async function jmaDay(iso,pref){try{if(!jcache[pref])jcache[pref]=fetch(`https://www.jma.go.jp/bosai/forecast/data/forecast/${pref}.json`).then(r=>{if(!r.ok)throw 0;return r.json()});
+ const j=await jcache[pref],w=j[1];if(!w)return null;const t0=w.timeSeries[0],i=t0.timeDefines.findIndex(t=>t.slice(0,10)===iso);if(i<0)return null;
+ const a=t0.areas[0],t1=w.timeSeries[1],ti=t1.timeDefines.findIndex(t=>t.slice(0,10)===iso),ta=t1.areas[0];
+ return{code:a.weatherCodes[i],pop:(a.pops&&a.pops[i])||'',min:ti>=0?ta.tempsMin[ti]:'',max:ti>=0?ta.tempsMax[ti]:''}}catch(e){return null}}
 async function weather(i){
  const [dt,,city,la,lo,iso]=DAYS[i],el=$('#wx');if(!el)return;
  const base=`latitude=${la}&longitude=${lo}&timezone=Asia%2FTokyo`;
@@ -935,7 +942,8 @@ async function weather(i){
  catch(e){try{const p=`${+iso.slice(0,4)-1}${iso.slice(4)}`;
   const d=(await (await fetch(`https://archive-api.open-meteo.com/v1/archive?${base}&daily=weather_code,temperature_2m_max,temperature_2m_min&start_date=${p}&end_date=${p}`)).json()).daily;
   fc=`${dt} 還太早，先看去年同日 ${WX[d.weather_code[0]]||''} ${Math.round(d.temperature_2m_min[0])}–${Math.round(d.temperature_2m_max[0])}°C（出發前 16 天會自動變成預報）`}catch(e2){fc='預報暫時無法取得'}}
- if($('#wx'))$('#wx').innerHTML=`${now}<br>${fc}${tenkiLine(i)}`;
+ let jl='';try{const jm=await jmaDay(iso,city.includes('京都')?'260000':'270000');if(jm){const c=jcode(jm.code);jl=`<br>🇯🇵 氣象廳預報（${city.includes('京都')?'京都府':'大阪府'}，自動更新）${c[1]} ${c[0]}　${jm.min!==''&&jm.max!==''?jm.min+'–'+jm.max+'°C・':''}降雨 ${jm.pop!==''?jm.pop+'%':'–'}`}}catch(e){}
+ if($('#wx'))$('#wx').innerHTML=`${now}<br>${fc}${jl}${tenkiLine(i)}`;
 }
 
 /* ============ 事件 ============ */
